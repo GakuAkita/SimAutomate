@@ -1,0 +1,765 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="UI_btnNew" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="UI_btnNew_Tip" xml:space="preserve">
+    <value>New flow (Ctrl+N)</value>
+  </data>
+  <data name="UI_btnOpen" xml:space="preserve">
+    <value>Open…</value>
+  </data>
+  <data name="UI_btnOpen_Tip" xml:space="preserve">
+    <value>Open a flow (Ctrl+O)</value>
+  </data>
+  <data name="UI_btnSave" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="UI_btnSave_Tip" xml:space="preserve">
+    <value>Save (Ctrl+S)</value>
+  </data>
+  <data name="UI_btnSaveAs" xml:space="preserve">
+    <value>Save as…</value>
+  </data>
+  <data name="UI_btnSaveAs_Tip" xml:space="preserve">
+    <value>Save under a new name (Ctrl+Shift+S)</value>
+  </data>
+  <data name="UI_btnUndo" xml:space="preserve">
+    <value>↶ Undo</value>
+  </data>
+  <data name="UI_btnUndo_Tip" xml:space="preserve">
+    <value>Undo (Ctrl+Z)</value>
+  </data>
+  <data name="UI_btnRedo" xml:space="preserve">
+    <value>↷ Redo</value>
+  </data>
+  <data name="UI_btnRedo_Tip" xml:space="preserve">
+    <value>Redo (Ctrl+Y)</value>
+  </data>
+  <data name="UI_btnRun" xml:space="preserve">
+    <value>▶ Run</value>
+  </data>
+  <data name="UI_btnRun_Tip" xml:space="preserve">
+    <value>Run the flow (F5)</value>
+  </data>
+  <data name="UI_btnStop" xml:space="preserve">
+    <value>■ Stop</value>
+  </data>
+  <data name="UI_btnStop_Tip" xml:space="preserve">
+    <value>Stop the running flow (Shift+F5)</value>
+  </data>
+  <data name="UI_lblDelay" xml:space="preserve">
+    <value>Step delay:</value>
+  </data>
+  <data name="UI_cmbDelay_Tip" xml:space="preserve">
+    <value>Pause between steps so you can watch the flow run</value>
+  </data>
+  <data name="UI_btnUp_Tip" xml:space="preserve">
+    <value>Move the step up (Alt+Up)</value>
+  </data>
+  <data name="UI_btnDown_Tip" xml:space="preserve">
+    <value>Move the step down (Alt+Down)</value>
+  </data>
+  <data name="UI_btnDuplicate" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="UI_btnDuplicate_Tip" xml:space="preserve">
+    <value>Duplicate the step (Ctrl+D)</value>
+  </data>
+  <data name="UI_btnToggle" xml:space="preserve">
+    <value>Enable/Disable</value>
+  </data>
+  <data name="UI_btnToggle_Tip" xml:space="preserve">
+    <value>Skip this step when running (Ctrl+E)</value>
+  </data>
+  <data name="UI_btnDelete" xml:space="preserve">
+    <value>✕ Delete</value>
+  </data>
+  <data name="UI_btnDelete_Tip" xml:space="preserve">
+    <value>Delete the step (Del)</value>
+  </data>
+  <data name="UI_btnLanguage_Tip" xml:space="preserve">
+    <value>Switch the display language</value>
+  </data>
+  <data name="UI_btnHelp" xml:space="preserve">
+    <value>? Expressions</value>
+  </data>
+  <data name="UI_btnHelp_Tip" xml:space="preserve">
+    <value>How to write conditions and values</value>
+  </data>
+  <data name="UI_lblActionsTitle" xml:space="preserve">
+    <value>Actions</value>
+  </data>
+  <data name="UI_lblFlowTitle" xml:space="preserve">
+    <value>Flow</value>
+  </data>
+  <data name="UI_lblPropsTitle" xml:space="preserve">
+    <value>Properties</value>
+  </data>
+  <data name="UI_lblOutputTitle" xml:space="preserve">
+    <value>Output</value>
+  </data>
+  <data name="UI_lblVarsTitle" xml:space="preserve">
+    <value>Variables</value>
+  </data>
+  <data name="UI_lblPropsHint" xml:space="preserve">
+    <value>Select a step in the flow to edit it.</value>
+  </data>
+  <data name="UI_colVarName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="UI_colVarValue" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="UI_colVarType" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="UI_catVariables" xml:space="preserve">
+    <value>Variables</value>
+  </data>
+  <data name="UI_catConditionals" xml:space="preserve">
+    <value>Conditionals</value>
+  </data>
+  <data name="UI_catLoops" xml:space="preserve">
+    <value>Loops</value>
+  </data>
+  <data name="UI_catOutput" xml:space="preserve">
+    <value>Output</value>
+  </data>
+  <data name="UI_catFlowControl" xml:space="preserve">
+    <value>Flow control</value>
+  </data>
+  <data name="UI_mnuAdd" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="UI_mnuMoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="UI_mnuMoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="UI_mnuDuplicate" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="UI_mnuToggle" xml:space="preserve">
+    <value>Enable / disable</value>
+  </data>
+  <data name="UI_mnuDelete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="UI_mnuClearLog" xml:space="preserve">
+    <value>Clear output</value>
+  </data>
+  <data name="UI_mnuCopyLog" xml:space="preserve">
+    <value>Copy all</value>
+  </data>
+  <data name="UI_DragHint" xml:space="preserve">
+    <value>Double-click or drag into the flow.</value>
+  </data>
+  <data name="Status_Ready" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="Status_LanguageChanged" xml:space="preserve">
+    <value>Language changed.</value>
+  </data>
+  <data name="Delay_0" xml:space="preserve">
+    <value>No delay</value>
+  </data>
+  <data name="Delay_1" xml:space="preserve">
+    <value>100 ms</value>
+  </data>
+  <data name="Delay_2" xml:space="preserve">
+    <value>250 ms</value>
+  </data>
+  <data name="Delay_3" xml:space="preserve">
+    <value>500 ms</value>
+  </data>
+  <data name="Delay_4" xml:space="preserve">
+    <value>1 s</value>
+  </data>
+  <data name="Step_SetVariableStep" xml:space="preserve">
+    <value>Set variable</value>
+  </data>
+  <data name="Step_IfStep" xml:space="preserve">
+    <value>If</value>
+  </data>
+  <data name="Step_ForStep" xml:space="preserve">
+    <value>For</value>
+  </data>
+  <data name="Step_WhileStep" xml:space="preserve">
+    <value>While</value>
+  </data>
+  <data name="Step_BreakStep" xml:space="preserve">
+    <value>Break</value>
+  </data>
+  <data name="Step_ContinueStep" xml:space="preserve">
+    <value>Continue</value>
+  </data>
+  <data name="Step_LogStep" xml:space="preserve">
+    <value>Log</value>
+  </data>
+  <data name="Step_MessageStep" xml:space="preserve">
+    <value>Show message</value>
+  </data>
+  <data name="Step_WaitStep" xml:space="preserve">
+    <value>Wait</value>
+  </data>
+  <data name="Action_SetVariableStep" xml:space="preserve">
+    <value>Create a variable or change its value.</value>
+  </data>
+  <data name="Action_IfStep" xml:space="preserve">
+    <value>Run the Then steps when a condition is true, otherwise the Else steps.</value>
+  </data>
+  <data name="Action_ForStep" xml:space="preserve">
+    <value>Repeat the body while a counter goes from a start value to an end value.</value>
+  </data>
+  <data name="Action_WhileStep" xml:space="preserve">
+    <value>Repeat the body while a condition is true.</value>
+  </data>
+  <data name="Action_BreakStep" xml:space="preserve">
+    <value>Leave the innermost loop immediately.</value>
+  </data>
+  <data name="Action_ContinueStep" xml:space="preserve">
+    <value>Skip the rest of the body and start the next iteration.</value>
+  </data>
+  <data name="Action_LogStep" xml:space="preserve">
+    <value>Write a line to the output panel.</value>
+  </data>
+  <data name="Action_MessageStep" xml:space="preserve">
+    <value>Show a message box and wait until it is closed.</value>
+  </data>
+  <data name="Action_WaitStep" xml:space="preserve">
+    <value>Pause for a number of milliseconds.</value>
+  </data>
+  <data name="Cat_General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Prop_Enabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="Prop_Comment" xml:space="preserve">
+    <value>Comment</value>
+  </data>
+  <data name="Prop_VariableName" xml:space="preserve">
+    <value>Variable name</value>
+  </data>
+  <data name="Prop_ForStep_VariableName" xml:space="preserve">
+    <value>Counter variable</value>
+  </data>
+  <data name="Prop_Value" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="Prop_Condition" xml:space="preserve">
+    <value>Condition</value>
+  </data>
+  <data name="Prop_From" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="Prop_To" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="Prop_Increment" xml:space="preserve">
+    <value>Increment</value>
+  </data>
+  <data name="Prop_Message" xml:space="preserve">
+    <value>Message</value>
+  </data>
+  <data name="Prop_Caption" xml:space="preserve">
+    <value>Caption</value>
+  </data>
+  <data name="Prop_Milliseconds" xml:space="preserve">
+    <value>Milliseconds</value>
+  </data>
+  <data name="Desc_Enabled" xml:space="preserve">
+    <value>Disabled steps are skipped when the flow runs.</value>
+  </data>
+  <data name="Desc_Comment" xml:space="preserve">
+    <value>Optional note shown next to the step.</value>
+  </data>
+  <data name="Desc_SetVariableStep_VariableName" xml:space="preserve">
+    <value>Name of the variable to create or overwrite (letters, digits, _).</value>
+  </data>
+  <data name="Desc_SetVariableStep_Value" xml:space="preserve">
+    <value>Expression for the new value. Examples:  10   count + 1   "Hello " + name   x &gt; 5   upper(text)</value>
+  </data>
+  <data name="Desc_IfStep_Condition" xml:space="preserve">
+    <value>Condition expression. Examples:  x &gt; 5   name == "Bob"   a &gt;= 1 and b &lt; 3   not done</value>
+  </data>
+  <data name="Desc_ForStep_VariableName" xml:space="preserve">
+    <value>Variable that holds the current counter value.</value>
+  </data>
+  <data name="Desc_From" xml:space="preserve">
+    <value>Start value (expression).</value>
+  </data>
+  <data name="Desc_To" xml:space="preserve">
+    <value>End value, inclusive (expression).</value>
+  </data>
+  <data name="Desc_Increment" xml:space="preserve">
+    <value>Added to the counter after each pass. Use a negative value to count down.</value>
+  </data>
+  <data name="Desc_WhileStep_Condition" xml:space="preserve">
+    <value>The body repeats while this expression is true. Example:  count &lt; 10</value>
+  </data>
+  <data name="Desc_LogStep_Message" xml:space="preserve">
+    <value>Text written to the output. Put expressions between percent signs: Count is %count%. Use %% for a literal %.</value>
+  </data>
+  <data name="Desc_MessageStep_Message" xml:space="preserve">
+    <value>Text of the message box. Put expressions between percent signs: Total is %total%.</value>
+  </data>
+  <data name="Desc_Caption" xml:space="preserve">
+    <value>Title of the message box. Supports %expression% too.</value>
+  </data>
+  <data name="Desc_Milliseconds" xml:space="preserve">
+    <value>How long to pause, in milliseconds (expression).</value>
+  </data>
+  <data name="Summary_ConditionRequired" xml:space="preserve">
+    <value>(condition required)</value>
+  </data>
+  <data name="Summary_For" xml:space="preserve">
+    <value>{0} = {1} to {2}</value>
+  </data>
+  <data name="Summary_ForStep" xml:space="preserve">
+    <value>{0} = {1} to {2} step {3}</value>
+  </data>
+  <data name="Summary_Break" xml:space="preserve">
+    <value>exit the loop</value>
+  </data>
+  <data name="Summary_Continue" xml:space="preserve">
+    <value>go to the next iteration</value>
+  </data>
+  <data name="Err_IncrementZero" xml:space="preserve">
+    <value>Increment must not be 0.</value>
+  </data>
+  <data name="Err_OutsideLoop" xml:space="preserve">
+    <value>"{0}" can only be used inside a For or While loop.</value>
+  </data>
+  <data name="Err_NameRequired" xml:space="preserve">
+    <value>Variable name is required.</value>
+  </data>
+  <data name="Err_NameInvalid" xml:space="preserve">
+    <value>Variable name "{0}" may only use letters, digits and _ and must not start with a digit.</value>
+  </data>
+  <data name="Err_NameReserved" xml:space="preserve">
+    <value>"{0}" is a reserved word.</value>
+  </data>
+  <data name="Err_NotANumber" xml:space="preserve">
+    <value>"{0}" is not a number.</value>
+  </data>
+  <data name="Err_Empty" xml:space="preserve">
+    <value>Expression is empty.</value>
+  </data>
+  <data name="Err_AtPosition" xml:space="preserve">
+    <value>{0} (at position {1} in "{2}")</value>
+  </data>
+  <data name="Err_EndOfExpression" xml:space="preserve">
+    <value>end of expression</value>
+  </data>
+  <data name="Err_InvalidNumber" xml:space="preserve">
+    <value>Invalid number "{0}"</value>
+  </data>
+  <data name="Err_UnclosedText" xml:space="preserve">
+    <value>Text is missing its closing {0}</value>
+  </data>
+  <data name="Err_UnexpectedChar" xml:space="preserve">
+    <value>Unexpected character "{0}"</value>
+  </data>
+  <data name="Err_Expected" xml:space="preserve">
+    <value>Expected "{0}" but found "{1}"</value>
+  </data>
+  <data name="Err_Unexpected" xml:space="preserve">
+    <value>Unexpected "{0}"</value>
+  </data>
+  <data name="Err_Incomplete" xml:space="preserve">
+    <value>Expression is incomplete</value>
+  </data>
+  <data name="Err_UndefinedVariable" xml:space="preserve">
+    <value>Variable "{0}" is not defined. Set it with a "Set variable" step first.</value>
+  </data>
+  <data name="Err_DivByZero" xml:space="preserve">
+    <value>Division by zero.</value>
+  </data>
+  <data name="Err_UnknownFunction" xml:space="preserve">
+    <value>Unknown function "{0}"</value>
+  </data>
+  <data name="Err_ArgCount" xml:space="preserve">
+    <value>Function "{0}" takes {1} argument(s)</value>
+  </data>
+  <data name="Err_ArgsAtLeast" xml:space="preserve">
+    <value>at least {0}</value>
+  </data>
+  <data name="Err_ArgsRange" xml:space="preserve">
+    <value>{0} to {1}</value>
+  </data>
+  <data name="Type_Number" xml:space="preserve">
+    <value>Number</value>
+  </data>
+  <data name="Type_Boolean" xml:space="preserve">
+    <value>Boolean</value>
+  </data>
+  <data name="Type_Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Hint_NoSelection" xml:space="preserve">
+    <value>Nothing selected: new actions are added at the end of the flow.
+Select a step to edit it.</value>
+  </data>
+  <data name="Hint_InsideBlock" xml:space="preserve">
+    <value>New actions will be added inside this block.</value>
+  </data>
+  <data name="Tree_Then" xml:space="preserve">
+    <value>Then</value>
+  </data>
+  <data name="Tree_Else" xml:space="preserve">
+    <value>Else</value>
+  </data>
+  <data name="Tree_Placeholder" xml:space="preserve">
+    <value>(empty: drop actions here)</value>
+  </data>
+  <data name="Tree_EmptyFlow" xml:space="preserve">
+    <value>(empty flow: double-click or drag an action from the left)</value>
+  </data>
+  <data name="Tree_Disabled" xml:space="preserve">
+    <value>[disabled]</value>
+  </data>
+  <data name="Status_Added" xml:space="preserve">
+    <value>Added "{0}". Edit its properties on the right.</value>
+  </data>
+  <data name="Status_CantMove" xml:space="preserve">
+    <value>Can't move further. Drag the step to move it into or out of a block.</value>
+  </data>
+  <data name="Status_CantMoveIntoSelf" xml:space="preserve">
+    <value>A block can't be moved inside itself.</value>
+  </data>
+  <data name="Status_Deleted" xml:space="preserve">
+    <value>Deleted "{0}". Ctrl+Z to undo.</value>
+  </data>
+  <data name="Status_UndoDone" xml:space="preserve">
+    <value>Undo done.</value>
+  </data>
+  <data name="Status_RedoDone" xml:space="preserve">
+    <value>Redo done.</value>
+  </data>
+  <data name="Drop_End" xml:space="preserve">
+    <value>at the end of the flow</value>
+  </data>
+  <data name="Drop_IntoFlow" xml:space="preserve">
+    <value>into the flow</value>
+  </data>
+  <data name="Drop_IntoBlock" xml:space="preserve">
+    <value>into this block</value>
+  </data>
+  <data name="Drop_StartOf" xml:space="preserve">
+    <value>at the start of "{0}"</value>
+  </data>
+  <data name="Drop_Before" xml:space="preserve">
+    <value>before "{0}"</value>
+  </data>
+  <data name="Drop_After" xml:space="preserve">
+    <value>after "{0}"</value>
+  </data>
+  <data name="Drag_Move" xml:space="preserve">
+    <value>Move {0}</value>
+  </data>
+  <data name="Drag_Insert" xml:space="preserve">
+    <value>Insert {0}</value>
+  </data>
+  <data name="Title_Untitled" xml:space="preserve">
+    <value>Untitled</value>
+  </data>
+  <data name="Title_Running" xml:space="preserve">
+    <value>[running]</value>
+  </data>
+  <data name="Ask_SaveChanges" xml:space="preserve">
+    <value>Save changes to the current flow?</value>
+  </data>
+  <data name="Ask_StopAndExit" xml:space="preserve">
+    <value>A flow is running. Stop it and exit?</value>
+  </data>
+  <data name="Status_NewFlow" xml:space="preserve">
+    <value>New flow. Add actions from the left.</value>
+  </data>
+  <data name="File_FilterOpen" xml:space="preserve">
+    <value>XML files (*.xml)|*.xml|All files (*.*)|*.*</value>
+  </data>
+  <data name="File_FilterSave" xml:space="preserve">
+    <value>XML files (*.xml)|*.xml</value>
+  </data>
+  <data name="File_DefaultName" xml:space="preserve">
+    <value>MyFlow.xml</value>
+  </data>
+  <data name="Status_Opened" xml:space="preserve">
+    <value>Opened {0}</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>Saved {0}</value>
+  </data>
+  <data name="Err_Open" xml:space="preserve">
+    <value>Could not open the file:
+{0}</value>
+  </data>
+  <data name="Err_Save" xml:space="preserve">
+    <value>Could not save the file:
+{0}</value>
+  </data>
+  <data name="Run_CannotRun" xml:space="preserve">
+    <value>Cannot run: please fix these problems first.</value>
+  </data>
+  <data name="Status_HasErrors" xml:space="preserve">
+    <value>The flow has errors (shown in red).</value>
+  </data>
+  <data name="Status_Empty" xml:space="preserve">
+    <value>The flow is empty.</value>
+  </data>
+  <data name="Run_Started" xml:space="preserve">
+    <value>▶ Run started</value>
+  </data>
+  <data name="Status_Running" xml:space="preserve">
+    <value>Running… (Shift+F5 to stop)</value>
+  </data>
+  <data name="Run_Finished" xml:space="preserve">
+    <value>■ Finished in {0} s</value>
+  </data>
+  <data name="Status_Finished" xml:space="preserve">
+    <value>Finished.</value>
+  </data>
+  <data name="Run_Stopped" xml:space="preserve">
+    <value>■ Stopped by user</value>
+  </data>
+  <data name="Status_Stopped" xml:space="preserve">
+    <value>Stopped.</value>
+  </data>
+  <data name="Run_Error" xml:space="preserve">
+    <value>✕ Error in "{0}": {1}</value>
+  </data>
+  <data name="Status_Error" xml:space="preserve">
+    <value>Error: {0}</value>
+  </data>
+  <data name="Run_LoopSignal" xml:space="preserve">
+    <value>✕ Break/Continue used outside of a loop.</value>
+  </data>
+  <data name="Run_Unexpected" xml:space="preserve">
+    <value>✕ Unexpected error: {0}</value>
+  </data>
+  <data name="Log_Skipped" xml:space="preserve">
+    <value>… {0} lines skipped (output too fast)</value>
+  </data>
+  <data name="Log_Cleared" xml:space="preserve">
+    <value>… older output cleared</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Welcome! A sample flow is loaded. Press F5 (Run) to try it, or New to start from scratch.</value>
+  </data>
+  <data name="Help_Caption" xml:space="preserve">
+    <value>SimAutomate help</value>
+  </data>
+  <data name="Help_Text" xml:space="preserve">
+    <value>VALUES AND CONDITIONS (Set variable, If, For, While, Wait)
+  Numbers:      10    3.5    -2
+  Text:         "hello"   or   'hello'
+  Booleans:     true   false
+  Variables:    just write the name, e.g.  count + 1
+
+  Math:         +  -  *  /  %  ( )      (+ also joins text)
+  Compare:      ==  !=  &lt;  &lt;=  &gt;  &gt;=
+  Logic:        and  or  not     (or  &amp;&amp;  ||  !)
+
+  Functions:    {0}
+     e.g.  len(name) &gt; 3,  round(x / 3, 2),  rand(1, 6),  upper("abc")
+
+TEXT (Log, Show message)
+  Put expressions between percent signs:
+     Count is %count%, double is %count * 2%
+  Use %% for a literal percent sign.
+
+EDITING
+  • Double-click or drag an action from the left to add it.
+  • New actions go after the selected step, or inside the
+    selected loop / Then / Else block. Click empty space to
+    add at the end.
+  • Drag steps to move them, also into and out of blocks.
+  • Steps in red have a problem: hover them to see why.</value>
+  </data>
+  <data name="Sample_Start" xml:space="preserve">
+    <value>Starting the sample flow at %now()%</value>
+  </data>
+  <data name="Sample_ForComment" xml:space="preserve">
+    <value>add up the even numbers</value>
+  </data>
+  <data name="Sample_Even" xml:space="preserve">
+    <value>%i% is even -&gt; total = %total%</value>
+  </data>
+  <data name="Sample_WhileComment" xml:space="preserve">
+    <value>double n until it passes 100</value>
+  </data>
+  <data name="Sample_N" xml:space="preserve">
+    <value>n = %n%</value>
+  </data>
+  <data name="Sample_Done" xml:space="preserve">
+    <value>Done! Sum of even numbers 1..10 = %total%, n = %n%</value>
+  </data>
+  <data name="Login_Title" xml:space="preserve">
+    <value>SimAutomate - Log in</value>
+  </data>
+  <data name="UI_lblUserId" xml:space="preserve">
+    <value>User ID:</value>
+  </data>
+  <data name="UI_btnLogin" xml:space="preserve">
+    <value>Log in</value>
+  </data>
+  <data name="UI_btnCancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Status_User" xml:space="preserve">
+    <value>User: {0}</value>
+  </data>
+  <data name="UI_btnImport" xml:space="preserve">
+    <value>Import…</value>
+  </data>
+  <data name="UI_btnImport_Tip" xml:space="preserve">
+    <value>Add a flow file shared by someone else to your flows</value>
+  </data>
+  <data name="UI_btnExport" xml:space="preserve">
+    <value>Export…</value>
+  </data>
+  <data name="UI_btnExport_Tip" xml:space="preserve">
+    <value>Save a copy of this flow to share with others</value>
+  </data>
+  <data name="File_ImportTitle" xml:space="preserve">
+    <value>Import a flow</value>
+  </data>
+  <data name="File_ExportTitle" xml:space="preserve">
+    <value>Export a copy of the flow</value>
+  </data>
+  <data name="Status_Imported" xml:space="preserve">
+    <value>Imported into your flows as {0}</value>
+  </data>
+  <data name="Status_Exported" xml:space="preserve">
+    <value>Exported a copy to {0}</value>
+  </data>
+  <data name="UI_btnLogout" xml:space="preserve">
+    <value>Log out</value>
+  </data>
+  <data name="UI_btnLogout_Tip" xml:space="preserve">
+    <value>Log out and sign in as another user</value>
+  </data>
+  <data name="Ask_StopAndLogout" xml:space="preserve">
+    <value>A flow is running. Stop it and log out?</value>
+  </data>
+</root>

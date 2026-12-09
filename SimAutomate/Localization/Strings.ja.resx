@@ -1,0 +1,766 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="UI_btnNew" xml:space="preserve">
+    <value>新規</value>
+  </data>
+  <data name="UI_btnNew_Tip" xml:space="preserve">
+    <value>新しいフロー (Ctrl+N)</value>
+  </data>
+  <data name="UI_btnOpen" xml:space="preserve">
+    <value>開く…</value>
+  </data>
+  <data name="UI_btnOpen_Tip" xml:space="preserve">
+    <value>フローを開く (Ctrl+O)</value>
+  </data>
+  <data name="UI_btnSave" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="UI_btnSave_Tip" xml:space="preserve">
+    <value>上書き保存 (Ctrl+S)</value>
+  </data>
+  <data name="UI_btnSaveAs" xml:space="preserve">
+    <value>名前を付けて保存…</value>
+  </data>
+  <data name="UI_btnSaveAs_Tip" xml:space="preserve">
+    <value>名前を付けて保存 (Ctrl+Shift+S)</value>
+  </data>
+  <data name="UI_btnUndo" xml:space="preserve">
+    <value>↶ 元に戻す</value>
+  </data>
+  <data name="UI_btnUndo_Tip" xml:space="preserve">
+    <value>元に戻す (Ctrl+Z)</value>
+  </data>
+  <data name="UI_btnRedo" xml:space="preserve">
+    <value>↷ やり直し</value>
+  </data>
+  <data name="UI_btnRedo_Tip" xml:space="preserve">
+    <value>やり直し (Ctrl+Y)</value>
+  </data>
+  <data name="UI_btnRun" xml:space="preserve">
+    <value>▶ 実行</value>
+  </data>
+  <data name="UI_btnRun_Tip" xml:space="preserve">
+    <value>フローを実行 (F5)</value>
+  </data>
+  <data name="UI_btnStop" xml:space="preserve">
+    <value>■ 停止</value>
+  </data>
+  <data name="UI_btnStop_Tip" xml:space="preserve">
+    <value>実行中のフローを停止 (Shift+F5)</value>
+  </data>
+  <data name="UI_lblDelay" xml:space="preserve">
+    <value>ステップ間隔:</value>
+  </data>
+  <data name="UI_cmbDelay_Tip" xml:space="preserve">
+    <value>各ステップの間に待ち時間を入れて、実行の様子を確認できます</value>
+  </data>
+  <data name="UI_btnUp_Tip" xml:space="preserve">
+    <value>ステップを上へ移動 (Alt+↑)</value>
+  </data>
+  <data name="UI_btnDown_Tip" xml:space="preserve">
+    <value>ステップを下へ移動 (Alt+↓)</value>
+  </data>
+  <data name="UI_btnDuplicate" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="UI_btnDuplicate_Tip" xml:space="preserve">
+    <value>ステップを複製 (Ctrl+D)</value>
+  </data>
+  <data name="UI_btnToggle" xml:space="preserve">
+    <value>有効/無効</value>
+  </data>
+  <data name="UI_btnToggle_Tip" xml:space="preserve">
+    <value>実行時にこのステップをスキップ (Ctrl+E)</value>
+  </data>
+  <data name="UI_btnDelete" xml:space="preserve">
+    <value>✕ 削除</value>
+  </data>
+  <data name="UI_btnDelete_Tip" xml:space="preserve">
+    <value>ステップを削除 (Del)</value>
+  </data>
+  <data name="UI_btnLanguage_Tip" xml:space="preserve">
+    <value>表示言語を切り替え</value>
+  </data>
+  <data name="UI_btnHelp" xml:space="preserve">
+    <value>? 式の書き方</value>
+  </data>
+  <data name="UI_btnHelp_Tip" xml:space="preserve">
+    <value>条件や値の書き方</value>
+  </data>
+  <data name="UI_lblActionsTitle" xml:space="preserve">
+    <value>アクション</value>
+  </data>
+  <data name="UI_lblFlowTitle" xml:space="preserve">
+    <value>フロー</value>
+  </data>
+  <data name="UI_lblPropsTitle" xml:space="preserve">
+    <value>プロパティ</value>
+  </data>
+  <data name="UI_lblOutputTitle" xml:space="preserve">
+    <value>出力</value>
+  </data>
+  <data name="UI_lblVarsTitle" xml:space="preserve">
+    <value>変数</value>
+  </data>
+  <data name="UI_lblPropsHint" xml:space="preserve">
+    <value>フロー内のステップを選択すると編集できます。</value>
+  </data>
+  <data name="UI_colVarName" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="UI_colVarValue" xml:space="preserve">
+    <value>値</value>
+  </data>
+  <data name="UI_colVarType" xml:space="preserve">
+    <value>型</value>
+  </data>
+  <data name="UI_catVariables" xml:space="preserve">
+    <value>変数</value>
+  </data>
+  <data name="UI_catConditionals" xml:space="preserve">
+    <value>条件</value>
+  </data>
+  <data name="UI_catLoops" xml:space="preserve">
+    <value>ループ</value>
+  </data>
+  <data name="UI_catOutput" xml:space="preserve">
+    <value>出力</value>
+  </data>
+  <data name="UI_catFlowControl" xml:space="preserve">
+    <value>フロー制御</value>
+  </data>
+  <data name="UI_mnuAdd" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="UI_mnuMoveUp" xml:space="preserve">
+    <value>上へ移動</value>
+  </data>
+  <data name="UI_mnuMoveDown" xml:space="preserve">
+    <value>下へ移動</value>
+  </data>
+  <data name="UI_mnuDuplicate" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="UI_mnuToggle" xml:space="preserve">
+    <value>有効 / 無効</value>
+  </data>
+  <data name="UI_mnuDelete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="UI_mnuClearLog" xml:space="preserve">
+    <value>出力をクリア</value>
+  </data>
+  <data name="UI_mnuCopyLog" xml:space="preserve">
+    <value>すべてコピー</value>
+  </data>
+  <data name="UI_DragHint" xml:space="preserve">
+    <value>ダブルクリック、またはフローへドラッグして追加します。</value>
+  </data>
+  <data name="Status_Ready" xml:space="preserve">
+    <value>準備完了</value>
+  </data>
+  <data name="Status_LanguageChanged" xml:space="preserve">
+    <value>表示言語を切り替えました。</value>
+  </data>
+  <data name="Delay_0" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="Delay_1" xml:space="preserve">
+    <value>100 ミリ秒</value>
+  </data>
+  <data name="Delay_2" xml:space="preserve">
+    <value>250 ミリ秒</value>
+  </data>
+  <data name="Delay_3" xml:space="preserve">
+    <value>500 ミリ秒</value>
+  </data>
+  <data name="Delay_4" xml:space="preserve">
+    <value>1 秒</value>
+  </data>
+  <data name="Step_SetVariableStep" xml:space="preserve">
+    <value>変数の設定</value>
+  </data>
+  <data name="Step_IfStep" xml:space="preserve">
+    <value>If</value>
+  </data>
+  <data name="Step_ForStep" xml:space="preserve">
+    <value>For ループ</value>
+  </data>
+  <data name="Step_WhileStep" xml:space="preserve">
+    <value>While ループ</value>
+  </data>
+  <data name="Step_BreakStep" xml:space="preserve">
+    <value>ループを抜ける</value>
+  </data>
+  <data name="Step_ContinueStep" xml:space="preserve">
+    <value>次のループへ</value>
+  </data>
+  <data name="Step_LogStep" xml:space="preserve">
+    <value>ログ出力</value>
+  </data>
+  <data name="Step_MessageStep" xml:space="preserve">
+    <value>メッセージを表示</value>
+  </data>
+  <data name="Step_WaitStep" xml:space="preserve">
+    <value>待機</value>
+  </data>
+  <data name="Action_SetVariableStep" xml:space="preserve">
+    <value>変数を作成するか、値を変更します。</value>
+  </data>
+  <data name="Action_IfStep" xml:space="preserve">
+    <value>条件が真なら「条件が真の場合」、そうでなければ「それ以外の場合」のステップを実行します。</value>
+  </data>
+  <data name="Action_ForStep" xml:space="preserve">
+    <value>カウンターを開始値から終了値まで変えながら、中のステップを繰り返します。</value>
+  </data>
+  <data name="Action_WhileStep" xml:space="preserve">
+    <value>条件が真の間、中のステップを繰り返します。</value>
+  </data>
+  <data name="Action_BreakStep" xml:space="preserve">
+    <value>いちばん内側のループをすぐに終了します。</value>
+  </data>
+  <data name="Action_ContinueStep" xml:space="preserve">
+    <value>残りのステップを飛ばして、次の繰り返しに進みます。</value>
+  </data>
+  <data name="Action_LogStep" xml:space="preserve">
+    <value>出力パネルに 1 行書き出します。</value>
+  </data>
+  <data name="Action_MessageStep" xml:space="preserve">
+    <value>メッセージボックスを表示し、閉じられるまで待ちます。</value>
+  </data>
+  <data name="Action_WaitStep" xml:space="preserve">
+    <value>指定したミリ秒だけ待機します。</value>
+  </data>
+  <data name="Cat_General" xml:space="preserve">
+    <value>全般</value>
+  </data>
+  <data name="Prop_Enabled" xml:space="preserve">
+    <value>有効</value>
+  </data>
+  <data name="Prop_Comment" xml:space="preserve">
+    <value>コメント</value>
+  </data>
+  <data name="Prop_VariableName" xml:space="preserve">
+    <value>変数名</value>
+  </data>
+  <data name="Prop_ForStep_VariableName" xml:space="preserve">
+    <value>カウンター変数</value>
+  </data>
+  <data name="Prop_Value" xml:space="preserve">
+    <value>値</value>
+  </data>
+  <data name="Prop_Condition" xml:space="preserve">
+    <value>条件</value>
+  </data>
+  <data name="Prop_From" xml:space="preserve">
+    <value>開始値</value>
+  </data>
+  <data name="Prop_To" xml:space="preserve">
+    <value>終了値</value>
+  </data>
+  <data name="Prop_Increment" xml:space="preserve">
+    <value>増分</value>
+  </data>
+  <data name="Prop_Message" xml:space="preserve">
+    <value>メッセージ</value>
+  </data>
+  <data name="Prop_Caption" xml:space="preserve">
+    <value>タイトル</value>
+  </data>
+  <data name="Prop_Milliseconds" xml:space="preserve">
+    <value>ミリ秒</value>
+  </data>
+  <data name="Desc_Enabled" xml:space="preserve">
+    <value>無効にしたステップは実行時にスキップされます。</value>
+  </data>
+  <data name="Desc_Comment" xml:space="preserve">
+    <value>ステップの横に表示されるメモ (任意)。</value>
+  </data>
+  <data name="Desc_SetVariableStep_VariableName" xml:space="preserve">
+    <value>作成または上書きする変数の名前 (文字・数字・_)。</value>
+  </data>
+  <data name="Desc_SetVariableStep_Value" xml:space="preserve">
+    <value>新しい値を表す式。例:  10   count + 1   "こんにちは " + name   x &gt; 5   upper(text)</value>
+  </data>
+  <data name="Desc_IfStep_Condition" xml:space="preserve">
+    <value>条件式。例:  x &gt; 5   name == "太郎"   a &gt;= 1 and b &lt; 3   not done</value>
+  </data>
+  <data name="Desc_ForStep_VariableName" xml:space="preserve">
+    <value>現在のカウンター値が入る変数。</value>
+  </data>
+  <data name="Desc_From" xml:space="preserve">
+    <value>開始値 (式)。</value>
+  </data>
+  <data name="Desc_To" xml:space="preserve">
+    <value>終了値。この値を含みます (式)。</value>
+  </data>
+  <data name="Desc_Increment" xml:space="preserve">
+    <value>1 回ごとにカウンターへ加える値。負の値にすると減っていきます。</value>
+  </data>
+  <data name="Desc_WhileStep_Condition" xml:space="preserve">
+    <value>この式が真の間、中のステップを繰り返します。例:  count &lt; 10</value>
+  </data>
+  <data name="Desc_LogStep_Message" xml:space="preserve">
+    <value>出力に書き出すテキスト。式は % で囲みます: 件数は %count% 件。% そのものは %% と書きます。</value>
+  </data>
+  <data name="Desc_MessageStep_Message" xml:space="preserve">
+    <value>メッセージボックスの本文。式は % で囲みます: 合計は %total% です。</value>
+  </data>
+  <data name="Desc_Caption" xml:space="preserve">
+    <value>メッセージボックスのタイトル。%式% も使えます。</value>
+  </data>
+  <data name="Desc_Milliseconds" xml:space="preserve">
+    <value>待機する時間 (ミリ秒、式)。</value>
+  </data>
+  <data name="Summary_ConditionRequired" xml:space="preserve">
+    <value>(条件を入力してください)</value>
+  </data>
+  <data name="Summary_For" xml:space="preserve">
+    <value>{0} = {1} から {2} まで</value>
+  </data>
+  <data name="Summary_ForStep" xml:space="preserve">
+    <value>{0} = {1} から {2} まで (増分 {3})</value>
+  </data>
+  <data name="Summary_Break" xml:space="preserve">
+    <value>ループを終了</value>
+  </data>
+  <data name="Summary_Continue" xml:space="preserve">
+    <value>次の繰り返しへ</value>
+  </data>
+  <data name="Err_IncrementZero" xml:space="preserve">
+    <value>増分に 0 は指定できません。</value>
+  </data>
+  <data name="Err_OutsideLoop" xml:space="preserve">
+    <value>「{0}」は For / While ループの中でのみ使えます。</value>
+  </data>
+  <data name="Err_NameRequired" xml:space="preserve">
+    <value>変数名を入力してください。</value>
+  </data>
+  <data name="Err_NameInvalid" xml:space="preserve">
+    <value>変数名「{0}」には文字・数字・_ のみ使用でき、数字で始めることはできません。</value>
+  </data>
+  <data name="Err_NameReserved" xml:space="preserve">
+    <value>「{0}」は予約語のため使えません。</value>
+  </data>
+  <data name="Err_NotANumber" xml:space="preserve">
+    <value>「{0}」は数値ではありません。</value>
+  </data>
+  <data name="Err_Empty" xml:space="preserve">
+    <value>式が空です。</value>
+  </data>
+  <data name="Err_AtPosition" xml:space="preserve">
+    <value>{0} (「{2}」の {1} 文字目)</value>
+  </data>
+  <data name="Err_EndOfExpression" xml:space="preserve">
+    <value>式の終わり</value>
+  </data>
+  <data name="Err_InvalidNumber" xml:space="preserve">
+    <value>数値「{0}」が正しくありません</value>
+  </data>
+  <data name="Err_UnclosedText" xml:space="preserve">
+    <value>文字列を閉じる {0} がありません</value>
+  </data>
+  <data name="Err_UnexpectedChar" xml:space="preserve">
+    <value>使えない文字「{0}」があります</value>
+  </data>
+  <data name="Err_Expected" xml:space="preserve">
+    <value>「{0}」が必要ですが「{1}」があります</value>
+  </data>
+  <data name="Err_Unexpected" xml:space="preserve">
+    <value>「{0}」の位置が正しくありません</value>
+  </data>
+  <data name="Err_Incomplete" xml:space="preserve">
+    <value>式が途中で終わっています</value>
+  </data>
+  <data name="Err_UndefinedVariable" xml:space="preserve">
+    <value>変数「{0}」が定義されていません。先に「変数の設定」で値を設定してください。</value>
+  </data>
+  <data name="Err_DivByZero" xml:space="preserve">
+    <value>0 で割ることはできません。</value>
+  </data>
+  <data name="Err_UnknownFunction" xml:space="preserve">
+    <value>関数「{0}」は存在しません</value>
+  </data>
+  <data name="Err_ArgCount" xml:space="preserve">
+    <value>関数「{0}」の引数の数が正しくありません (必要な数: {1})</value>
+  </data>
+  <data name="Err_ArgsAtLeast" xml:space="preserve">
+    <value>{0} 個以上</value>
+  </data>
+  <data name="Err_ArgsRange" xml:space="preserve">
+    <value>{0}～{1} 個</value>
+  </data>
+  <data name="Type_Number" xml:space="preserve">
+    <value>数値</value>
+  </data>
+  <data name="Type_Boolean" xml:space="preserve">
+    <value>真偽値</value>
+  </data>
+  <data name="Type_Text" xml:space="preserve">
+    <value>テキスト</value>
+  </data>
+  <data name="Hint_NoSelection" xml:space="preserve">
+    <value>何も選択されていません: 新しいアクションはフローの最後に追加されます。
+ステップを選択すると編集できます。</value>
+  </data>
+  <data name="Hint_InsideBlock" xml:space="preserve">
+    <value>新しいアクションはこのブロックの中に追加されます。</value>
+  </data>
+  <data name="Tree_Then" xml:space="preserve">
+    <value>条件が真の場合</value>
+  </data>
+  <data name="Tree_Else" xml:space="preserve">
+    <value>それ以外の場合</value>
+  </data>
+  <data name="Tree_Placeholder" xml:space="preserve">
+    <value>(空: ここにアクションをドロップ)</value>
+  </data>
+  <data name="Tree_EmptyFlow" xml:space="preserve">
+    <value>(空のフロー: 左のアクションをダブルクリックまたはドラッグしてください)</value>
+  </data>
+  <data name="Tree_Disabled" xml:space="preserve">
+    <value>[無効]</value>
+  </data>
+  <data name="Status_Added" xml:space="preserve">
+    <value>「{0}」を追加しました。右側でプロパティを編集してください。</value>
+  </data>
+  <data name="Status_CantMove" xml:space="preserve">
+    <value>これ以上移動できません。ブロックの中や外へはドラッグで移動してください。</value>
+  </data>
+  <data name="Status_CantMoveIntoSelf" xml:space="preserve">
+    <value>ブロックを自分自身の中には移動できません。</value>
+  </data>
+  <data name="Status_Deleted" xml:space="preserve">
+    <value>「{0}」を削除しました。Ctrl+Z で元に戻せます。</value>
+  </data>
+  <data name="Status_UndoDone" xml:space="preserve">
+    <value>元に戻しました。</value>
+  </data>
+  <data name="Status_RedoDone" xml:space="preserve">
+    <value>やり直しました。</value>
+  </data>
+  <data name="Drop_End" xml:space="preserve">
+    <value>フローの最後</value>
+  </data>
+  <data name="Drop_IntoFlow" xml:space="preserve">
+    <value>フローの中</value>
+  </data>
+  <data name="Drop_IntoBlock" xml:space="preserve">
+    <value>このブロックの中</value>
+  </data>
+  <data name="Drop_StartOf" xml:space="preserve">
+    <value>「{0}」の先頭</value>
+  </data>
+  <data name="Drop_Before" xml:space="preserve">
+    <value>「{0}」の前</value>
+  </data>
+  <data name="Drop_After" xml:space="preserve">
+    <value>「{0}」の後</value>
+  </data>
+  <data name="Drag_Move" xml:space="preserve">
+    <value>{0}へ移動</value>
+  </data>
+  <data name="Drag_Insert" xml:space="preserve">
+    <value>{0}に挿入</value>
+  </data>
+  <data name="Title_Untitled" xml:space="preserve">
+    <value>無題</value>
+  </data>
+  <data name="Title_Running" xml:space="preserve">
+    <value>[実行中]</value>
+  </data>
+  <data name="Ask_SaveChanges" xml:space="preserve">
+    <value>現在のフローの変更を保存しますか?</value>
+  </data>
+  <data name="Ask_StopAndExit" xml:space="preserve">
+    <value>フローを実行中です。停止して終了しますか?</value>
+  </data>
+  <data name="Status_NewFlow" xml:space="preserve">
+    <value>新しいフローです。左からアクションを追加してください。</value>
+  </data>
+  <data name="File_FilterOpen" xml:space="preserve">
+    <value>XML ファイル (*.xml)|*.xml|すべてのファイル (*.*)|*.*</value>
+  </data>
+  <data name="File_FilterSave" xml:space="preserve">
+    <value>XML ファイル (*.xml)|*.xml</value>
+  </data>
+  <data name="File_DefaultName" xml:space="preserve">
+    <value>マイフロー.xml</value>
+  </data>
+  <data name="Status_Opened" xml:space="preserve">
+    <value>{0} を開きました</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>{0} に保存しました</value>
+  </data>
+  <data name="Err_Open" xml:space="preserve">
+    <value>ファイルを開けませんでした:
+{0}</value>
+  </data>
+  <data name="Err_Save" xml:space="preserve">
+    <value>ファイルを保存できませんでした:
+{0}</value>
+  </data>
+  <data name="Run_CannotRun" xml:space="preserve">
+    <value>実行できません。先に次の問題を修正してください。</value>
+  </data>
+  <data name="Status_HasErrors" xml:space="preserve">
+    <value>フローにエラーがあります (赤字のステップ)。</value>
+  </data>
+  <data name="Status_Empty" xml:space="preserve">
+    <value>フローが空です。</value>
+  </data>
+  <data name="Run_Started" xml:space="preserve">
+    <value>▶ 実行開始</value>
+  </data>
+  <data name="Status_Running" xml:space="preserve">
+    <value>実行中… (Shift+F5 で停止)</value>
+  </data>
+  <data name="Run_Finished" xml:space="preserve">
+    <value>■ 完了 ({0} 秒)</value>
+  </data>
+  <data name="Status_Finished" xml:space="preserve">
+    <value>完了しました。</value>
+  </data>
+  <data name="Run_Stopped" xml:space="preserve">
+    <value>■ ユーザーが停止しました</value>
+  </data>
+  <data name="Status_Stopped" xml:space="preserve">
+    <value>停止しました。</value>
+  </data>
+  <data name="Run_Error" xml:space="preserve">
+    <value>✕ 「{0}」でエラー: {1}</value>
+  </data>
+  <data name="Status_Error" xml:space="preserve">
+    <value>エラー: {0}</value>
+  </data>
+  <data name="Run_LoopSignal" xml:space="preserve">
+    <value>✕ ループの外で「ループを抜ける」/「次のループへ」が使われました。</value>
+  </data>
+  <data name="Run_Unexpected" xml:space="preserve">
+    <value>✕ 予期しないエラー: {0}</value>
+  </data>
+  <data name="Log_Skipped" xml:space="preserve">
+    <value>… {0} 行を省略しました (出力が多すぎます)</value>
+  </data>
+  <data name="Log_Cleared" xml:space="preserve">
+    <value>… 古い出力を消去しました</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>ようこそ! サンプルフローを読み込みました。F5 (実行) で試すか、「新規」で最初から作成できます。</value>
+  </data>
+  <data name="Help_Caption" xml:space="preserve">
+    <value>SimAutomate ヘルプ</value>
+  </data>
+  <data name="Help_Text" xml:space="preserve">
+    <value>値と条件 (変数の設定 / If / ループ / 待機)
+  数値:      10    3.5    -2
+  文字列:    "こんにちは"  または  'こんにちは'
+  真偽値:    true   false
+  変数:      名前をそのまま書きます  例:  count + 1
+
+  計算:      +  -  *  /  %  ( )      (+ は文字列の連結にも使えます)
+  比較:      ==  !=  &lt;  &lt;=  &gt;  &gt;=
+  論理:      and  or  not     (&amp;&amp;  ||  ! も可)
+
+  関数:      {0}
+     例:  len(name) &gt; 3,  round(x / 3, 2),  rand(1, 6),  upper("abc")
+
+テキスト (ログ出力 / メッセージを表示)
+  式を % で囲んで埋め込みます:
+     件数は %count% 件、2 倍は %count * 2%
+  % そのものは %% と書きます。
+
+編集
+  • 左のアクションをダブルクリックまたはドラッグして追加します。
+  • 新しいアクションは選択中のステップの後ろ、または選択中の
+    ループ / 条件ブロックの中に追加されます。空白部分を
+    クリックすると最後に追加されます。
+  • ステップはドラッグで移動できます (ブロックの中・外へも)。
+  • 赤字のステップには問題があります。マウスを乗せると理由が表示されます。
+  • 変数名には日本語も使えます。例:  合計 = 合計 + i</value>
+  </data>
+  <data name="Sample_Start" xml:space="preserve">
+    <value>サンプルフローを開始します (%now()%)</value>
+  </data>
+  <data name="Sample_ForComment" xml:space="preserve">
+    <value>偶数を合計する</value>
+  </data>
+  <data name="Sample_Even" xml:space="preserve">
+    <value>%i% は偶数 -&gt; 合計 = %total%</value>
+  </data>
+  <data name="Sample_WhileComment" xml:space="preserve">
+    <value>n が 100 を超えるまで 2 倍にする</value>
+  </data>
+  <data name="Sample_N" xml:space="preserve">
+    <value>n = %n%</value>
+  </data>
+  <data name="Sample_Done" xml:space="preserve">
+    <value>完了! 1～10 の偶数の合計 = %total%、n = %n%</value>
+  </data>
+  <data name="Login_Title" xml:space="preserve">
+    <value>SimAutomate - ログイン</value>
+  </data>
+  <data name="UI_lblUserId" xml:space="preserve">
+    <value>ユーザー ID:</value>
+  </data>
+  <data name="UI_btnLogin" xml:space="preserve">
+    <value>ログイン</value>
+  </data>
+  <data name="UI_btnCancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Status_User" xml:space="preserve">
+    <value>ユーザー: {0}</value>
+  </data>
+  <data name="UI_btnImport" xml:space="preserve">
+    <value>インポート…</value>
+  </data>
+  <data name="UI_btnImport_Tip" xml:space="preserve">
+    <value>他の人から受け取ったフローを自分のフローに追加</value>
+  </data>
+  <data name="UI_btnExport" xml:space="preserve">
+    <value>エクスポート…</value>
+  </data>
+  <data name="UI_btnExport_Tip" xml:space="preserve">
+    <value>このフローのコピーを保存して他の人と共有</value>
+  </data>
+  <data name="File_ImportTitle" xml:space="preserve">
+    <value>フローのインポート</value>
+  </data>
+  <data name="File_ExportTitle" xml:space="preserve">
+    <value>フローのコピーをエクスポート</value>
+  </data>
+  <data name="Status_Imported" xml:space="preserve">
+    <value>自分のフローに {0} としてインポートしました</value>
+  </data>
+  <data name="Status_Exported" xml:space="preserve">
+    <value>{0} にコピーをエクスポートしました</value>
+  </data>
+  <data name="UI_btnLogout" xml:space="preserve">
+    <value>ログアウト</value>
+  </data>
+  <data name="UI_btnLogout_Tip" xml:space="preserve">
+    <value>ログアウトして別のユーザーでログイン</value>
+  </data>
+  <data name="Ask_StopAndLogout" xml:space="preserve">
+    <value>フローを実行中です。停止してログアウトしますか?</value>
+  </data>
+</root>
