@@ -4,13 +4,15 @@ namespace SimAutomate
     {
         /// <summary>
         /// Required designer variable.
+        /// <para>デザイナーで必要な変数です。</para>
         /// </summary>
         private System.ComponentModel.IContainer components = null;
 
         /// <summary>
         /// Clean up any resources being used.
+        /// <para>使用中のリソースをすべてクリーンアップします。</para>
         /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.<para>マネージド リソースを破棄する場合は true を指定し、その他の場合は false を指定します。</para></param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -25,6 +27,10 @@ namespace SimAutomate
         /// <summary>
         /// Required method for Designer support - do not modify
         /// the contents of this method with the code editor.
+        /// <para>
+        /// デザイナー サポートに必要なメソッドです。このメソッドの内容を
+        /// コード エディターで変更しないでください。
+        /// </para>
         /// </summary>
         private void InitializeComponent()
         {

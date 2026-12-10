@@ -7,18 +7,27 @@ using SimAutomate.Localization;
 
 namespace SimAutomate.Model
 {
-    /// <summary>A whole user-defined sequence. Saved as XML (*.xml).</summary>
+    /// <summary>
+    /// A whole user-defined sequence. Saved as XML (*.xml).
+    /// <para>ユーザーが定義した一連の処理全体。XML（*.xml）として保存する。</para>
+    /// </summary>
     [XmlRoot("Flow")]
     public class FlowDocument
     {
         private static readonly XmlSerializer Serializer = new XmlSerializer(typeof(FlowDocument));
 
-        /// <summary>Creates an empty flow.</summary>
+        /// <summary>
+        /// Creates an empty flow.
+        /// <para>空のフローを作成する。</para>
+        /// </summary>
         public FlowDocument() { Steps = new List<Step>(); }
 
         public List<Step> Steps { get; set; }
 
-        /// <summary>Converts the flow to XML. Also used for undo snapshots and to detect changes.</summary>
+        /// <summary>
+        /// Converts the flow to XML. Also used for undo snapshots and to detect changes.
+        /// <para>フローを XML に変換する。元に戻す用のスナップショットや変更の検出にも使う。</para>
+        /// </summary>
         public string ToXml()
         {
             var sb = new StringBuilder();
@@ -27,17 +36,24 @@ namespace SimAutomate.Model
             return sb.ToString();
         }
 
-        /// <summary>Creates a flow from the XML made by ToXml.</summary>
+        /// <summary>
+        /// Creates a flow from the XML made by ToXml.
+        /// <para>ToXml が作成した XML からフローを作成する。</para>
+        /// </summary>
         public static FlowDocument FromXml(string xml)
         {
             using (var r = new StringReader(xml))
                 return (FlowDocument)Serializer.Deserialize(r);
         }
 
-        /// <summary>Writes the flow to a file as UTF-8 XML.</summary>
+        /// <summary>
+        /// Writes the flow to a file as UTF-8 XML.
+        /// <para>フローを UTF-8 の XML としてファイルに書き込む。</para>
+        /// </summary>
         public void Save(string path)
         {
             // Serialized to bytes, not with ToXml: a string would declare utf-16 and other XML tools would reject the file.
+            // ToXml ではなくバイト列にシリアル化する。文字列だと utf-16 と宣言され、他の XML ツールがファイルを受け付けなくなる。
             using (var ms = new MemoryStream())
             {
                 using (var w = XmlWriter.Create(ms, new XmlWriterSettings { Indent = true, Encoding = Encoding.UTF8 }))
@@ -46,13 +62,19 @@ namespace SimAutomate.Model
             }
         }
 
-        /// <summary>Reads a flow from a file.</summary>
+        /// <summary>
+        /// Reads a flow from a file.
+        /// <para>ファイルからフローを読み込む。</para>
+        /// </summary>
         public static FlowDocument Load(string path)
         {
             return FromXml(File.ReadAllText(path));
         }
 
-        /// <summary>Deep copy of a step, including its nested steps.</summary>
+        /// <summary>
+        /// Deep copy of a step, including its nested steps.
+        /// <para>入れ子のステップを含む、ステップのディープコピー。</para>
+        /// </summary>
         public static Step Clone(Step step)
         {
             var doc = new FlowDocument();
@@ -60,13 +82,19 @@ namespace SimAutomate.Model
             return FromXml(doc.ToXml()).Steps[0];
         }
 
-        /// <summary>Finds the list that directly contains the step.</summary>
+        /// <summary>
+        /// Finds the list that directly contains the step.
+        /// <para>ステップを直接含むリストを探す。</para>
+        /// </summary>
         public List<Step> FindOwner(Step step)
         {
             return FindOwner(Steps, step);
         }
 
-        /// <summary>Searches a list and its nested lists for the one containing the step; null if not found.</summary>
+        /// <summary>
+        /// Searches a list and its nested lists for the one containing the step; null if not found.
+        /// <para>リストとその入れ子のリストから、ステップを含むリストを探す。見つからなければ null。</para>
+        /// </summary>
         private static List<Step> FindOwner(List<Step> list, Step step)
         {
             if (list.Contains(step)) return list;
@@ -79,7 +107,10 @@ namespace SimAutomate.Model
             return null;
         }
 
-        /// <summary>True if list is one of the step's nested lists (at any depth).</summary>
+        /// <summary>
+        /// True if list is one of the step's nested lists (at any depth).
+        /// <para>list がステップの入れ子のリストのいずれか（深さは問わない）なら true。</para>
+        /// </summary>
         public static bool ContainsList(Step step, List<Step> list)
         {
             foreach (var child in step.ChildLists())
@@ -91,7 +122,10 @@ namespace SimAutomate.Model
             return false;
         }
 
-        /// <summary>Creates the example flow shown at startup, with texts in the current language.</summary>
+        /// <summary>
+        /// Creates the example flow shown at startup, with texts in the current language.
+        /// <para>起動時に表示するサンプルフローを、現在の言語の文字列で作成する。</para>
+        /// </summary>
         public static FlowDocument CreateSample()
         {
             var doc = new FlowDocument();

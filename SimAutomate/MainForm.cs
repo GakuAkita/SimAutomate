@@ -21,25 +21,44 @@ namespace SimAutomate
     /// The layout lives in MainForm.Designer.cs (open it with the Windows Forms designer).
     /// Texts are translated at runtime from Localization\Strings*.resx by <see cref="ApplyLanguage"/>:
     /// a control or menu item named X uses the keys UI_X (text) and UI_X_Tip (tooltip).
+    /// <para>
+    /// フローデザイナー: 左にツールボックス、中央にツリー形式の一連の処理、
+    /// 右に選択中のステップのプロパティ、下に出力と変数。
+    /// レイアウトは MainForm.Designer.cs にある（Windows フォーム デザイナーで開く）。
+    /// 文字列は実行時に <see cref="ApplyLanguage"/> が Localization\Strings*.resx から翻訳する:
+    /// X という名前のコントロールやメニュー項目は、キー UI_X（文字列）と UI_X_Tip（ツールチップ）を使う。
+    /// </para>
     /// </summary>
     public partial class MainForm : Form
     {
-        // ------------------------------------------------------------------ catalog
+        // ------------------------------------------------------------------ catalog / カタログ
 
-        /// <summary>All actions. The toolbox node and the "Add" menu item of each are named after the type.</summary>
+        /// <summary>
+        /// All actions. The toolbox node and the "Add" menu item of each are named after the type.
+        /// <para>すべてのアクション。各アクションのツールボックスのノードと「追加」メニュー項目は型名にちなんだ名前を持つ。</para>
+        /// </summary>
         private static readonly Type[] Catalog =
         {
             typeof(SetVariableStep), typeof(IfStep), typeof(ForStep), typeof(WhileStep), typeof(BreakStep),
             typeof(ContinueStep), typeof(LogStep), typeof(MessageStep), typeof(WaitStep),
         };
 
-        /// <summary>Finds an action type by its class name; null if the name is not in the catalog.</summary>
+        /// <summary>
+        /// Finds an action type by its class name; null if the name is not in the catalog.
+        /// <para>クラス名からアクションの型を探す。カタログにない名前なら null。</para>
+        /// </summary>
         private static Type ActionType(string name) { return Catalog.FirstOrDefault(t => t.Name == name); }
 
-        /// <summary>Creates a new step of the given type with its default settings.</summary>
+        /// <summary>
+        /// Creates a new step of the given type with its default settings.
+        /// <para>指定された型の新しいステップを既定の設定で作成する。</para>
+        /// </summary>
         private static Step CreateStep(Type type) { return (Step)Activator.CreateInstance(type); }
 
-        /// <summary>Text colour of a step in the flow tree, by kind of action; grey when disabled.</summary>
+        /// <summary>
+        /// Text colour of a step in the flow tree, by kind of action; grey when disabled.
+        /// <para>フローツリーでのステップの文字色。アクションの種類で決まり、無効ならグレー。</para>
+        /// </summary>
         private static Color ColorFor(Step step)
         {
             if (!step.Enabled) return Color.Gray;
@@ -49,13 +68,13 @@ namespace SimAutomate
             return Color.FromArgb(40, 40, 40);
         }
 
-        // ------------------------------------------------------------------ helper types
+        // ------------------------------------------------------------------ helper types / 補助型
 
         private sealed class NodeTag
         {
-            public Step Step;              // null for Then/Else branch nodes and placeholders
-            public List<Step> Owner;       // list containing Step
-            public List<Step> Container;   // list new steps go into when this node is the target (loops, branches, placeholders)
+            public Step Step;              // null for Then/Else branch nodes and placeholders / Then/Else 分岐ノードとプレースホルダーでは null
+            public List<Step> Owner;       // list containing Step / Step を含むリスト
+            public List<Step> Container;   // list new steps go into when this node is the target (loops, branches, placeholders) / このノードが対象のときに新しいステップが入るリスト（ループ、分岐、プレースホルダー）
         }
 
         private sealed class DragPayload
@@ -74,7 +93,7 @@ namespace SimAutomate
             public string Text; public Color Color;
         }
 
-        // ------------------------------------------------------------------ state
+        // ------------------------------------------------------------------ state / 状態
 
         private FlowDocument _doc;
         private string _filePath;
@@ -98,6 +117,10 @@ namespace SimAutomate
         /// <summary>
         /// Builds the form for the logged-in user and loads the flow that user had open last,
         /// or the sample flow the first time (skipped in the Visual Studio designer).
+        /// <para>
+        /// ログインしたユーザー用にフォームを作成し、そのユーザーが最後に開いていたフローを読み込む。
+        /// 初回はサンプルフローを読み込む（Visual Studio のデザイナーでは省略する）。
+        /// </para>
         /// </summary>
         public MainForm(string userId)
         {
@@ -117,9 +140,12 @@ namespace SimAutomate
 
         private bool IsInDesigner { get { return LicenseManager.UsageMode == LicenseUsageMode.Designtime || DesignMode; } }
 
-        // ================================================================== language
+        // ================================================================== language / 言語
 
-        /// <summary>Switches to the language stored in the clicked menu item's Tag and remembers the choice.</summary>
+        /// <summary>
+        /// Switches to the language stored in the clicked menu item's Tag and remembers the choice.
+        /// <para>クリックされたメニュー項目の Tag に格納された言語に切り替え、その選択を記憶する。</para>
+        /// </summary>
         private void mnuLanguage_Click(object sender, EventArgs e)
         {
             var code = (string)((ToolStripItem)sender).Tag;
@@ -131,7 +157,10 @@ namespace SimAutomate
             SetStatus(L.T("Status_LanguageChanged"));
         }
 
-        /// <summary>Puts every text on the form into the current language.</summary>
+        /// <summary>
+        /// Puts every text on the form into the current language.
+        /// <para>フォーム上のすべての文字列を現在の言語にする。</para>
+        /// </summary>
         private void ApplyLanguage()
         {
             SuspendLayout();
@@ -141,7 +170,7 @@ namespace SimAutomate
             TranslateItems(cmsLog.Items);
             TranslateControls(this);
 
-            lblUser.Text = L.F("Status_User", _userId.Replace("&", "&&")); // a single & would be shown as an underline
+            lblUser.Text = L.F("Status_User", _userId.Replace("&", "&&")); // a single & would be shown as an underline / & が 1 つだけだと下線として表示されてしまう
             colVarName.Text = L.T("UI_colVarName");
             colVarValue.Text = L.T("UI_colVarValue");
             colVarType.Text = L.T("UI_colVarType");
@@ -169,18 +198,22 @@ namespace SimAutomate
 
             var path = tvFlow.SelectedNode == null ? null : PathOf(tvFlow.SelectedNode);
             RebuildTree(null, path);
-            pgProps.SelectedObject = null; // forces the grid to re-read the translated names
+            pgProps.SelectedObject = null; // forces the grid to re-read the translated names / グリッドに翻訳済みの名前を読み直させる
             OnSelectionChanged();
             UpdateTitle();
         }
 
-        // ------------------------------------------------------------------ fonts
+        // ------------------------------------------------------------------ fonts / フォント
 
         private const string LatinUiFont = "Segoe UI";
 
         /// <summary>
         /// Segoe UI has no Japanese glyphs, so Windows would substitute a larger-looking font for them.
         /// In Japanese the UI font (as set in the designer) is swapped for Yu Gothic UI / Meiryo UI.
+        /// <para>
+        /// Segoe UI には日本語のグリフがないため、Windows が大きく見えるフォントで代用してしまう。
+        /// 日本語では UI フォント（デザイナーで設定したもの）を Yu Gothic UI / Meiryo UI に置き換える。
+        /// </para>
         /// </summary>
         private void ApplyFonts()
         {
@@ -191,10 +224,16 @@ namespace SimAutomate
                 foreach (TreeNode n in cat.Nodes) n.NodeFont = SwapFont(n.NodeFont, family);
         }
 
-        /// <summary>UI font family for the current language.</summary>
+        /// <summary>
+        /// UI font family for the current language.
+        /// <para>現在の言語の UI フォントファミリー。</para>
+        /// </summary>
         internal static string UiFontFamily() { return L.Code == "ja" ? JapaneseUiFont() : LatinUiFont; }
 
-        /// <summary>First installed Japanese UI font, or Segoe UI if there is none.</summary>
+        /// <summary>
+        /// First installed Japanese UI font, or Segoe UI if there is none.
+        /// <para>インストールされている最初の日本語 UI フォント。なければ Segoe UI。</para>
+        /// </summary>
         private static string JapaneseUiFont()
         {
             var installed = new HashSet<string>(FontFamily.Families.Select(f => f.Name), StringComparer.OrdinalIgnoreCase);
@@ -203,14 +242,20 @@ namespace SimAutomate
             return LatinUiFont;
         }
 
-        /// <summary>Applies the UI font family to a control and all its children.</summary>
+        /// <summary>
+        /// Applies the UI font family to a control and all its children.
+        /// <para>コントロールとそのすべての子に UI フォントファミリーを適用する。</para>
+        /// </summary>
         internal static void SwapFonts(Control parent, string family)
         {
             parent.Font = SwapFont(parent.Font, family);
             foreach (Control c in parent.Controls) SwapFonts(c, family);
         }
 
-        /// <summary>Same size and style in the other UI font family; other fonts (e.g. Consolas in the log) are kept.</summary>
+        /// <summary>
+        /// Same size and style in the other UI font family; other fonts (e.g. Consolas in the log) are kept.
+        /// <para>同じサイズとスタイルで、もう一方の UI フォントファミリーにする。それ以外のフォント（例: ログの Consolas）はそのまま。</para>
+        /// </summary>
         private static Font SwapFont(Font font, string family)
         {
             if (font == null || font.Name == family) return font;
@@ -218,7 +263,10 @@ namespace SimAutomate
             return uiFont ? new Font(family, font.SizeInPoints, font.Style) : font;
         }
 
-        /// <summary>Translates the text and tooltips of toolbar / menu items, including submenus.</summary>
+        /// <summary>
+        /// Translates the text and tooltips of toolbar / menu items, including submenus.
+        /// <para>ツールバー / メニュー項目の文字列とツールチップを、サブメニューも含めて翻訳する。</para>
+        /// </summary>
         private static void TranslateItems(ToolStripItemCollection items)
         {
             foreach (ToolStripItem item in items)
@@ -238,7 +286,10 @@ namespace SimAutomate
             }
         }
 
-        /// <summary>Translates every label below the given control.</summary>
+        /// <summary>
+        /// Translates every label below the given control.
+        /// <para>指定されたコントロール配下のすべてのラベルを翻訳する。</para>
+        /// </summary>
         private static void TranslateControls(Control parent)
         {
             foreach (Control c in parent.Controls)
@@ -252,57 +303,117 @@ namespace SimAutomate
             }
         }
 
-        // ================================================================== toolbar & menu handlers
+        // ================================================================== toolbar & menu handlers / ツールバーとメニューのハンドラー
 
-        /// <summary>Toolbar "New": starts an empty flow.</summary>
+        /// <summary>
+        /// Toolbar "New": starts an empty flow.
+        /// <para>ツールバー「新規」: 空のフローを開始する。</para>
+        /// </summary>
         private void btnNew_Click(object sender, EventArgs e) { NewDocument(); }
-        /// <summary>Toolbar "Open": loads a flow from a file.</summary>
+        /// <summary>
+        /// Toolbar "Open": loads a flow from a file.
+        /// <para>ツールバー「開く」: ファイルからフローを読み込む。</para>
+        /// </summary>
         private void btnOpen_Click(object sender, EventArgs e) { OpenDocument(); }
-        /// <summary>Toolbar "Save": saves to the current file.</summary>
+        /// <summary>
+        /// Toolbar "Save": saves to the current file.
+        /// <para>ツールバー「保存」: 現在のファイルに保存する。</para>
+        /// </summary>
         private void btnSave_Click(object sender, EventArgs e) { SaveDocument(false); }
-        /// <summary>Toolbar "Save as": always asks for a file name.</summary>
+        /// <summary>
+        /// Toolbar "Save as": always asks for a file name.
+        /// <para>ツールバー「名前を付けて保存」: 常にファイル名を尋ねる。</para>
+        /// </summary>
         private void btnSaveAs_Click(object sender, EventArgs e) { SaveDocument(true); }
-        /// <summary>Toolbar "Import": copies a shared flow file into the user's flows and opens it.</summary>
+        /// <summary>
+        /// Toolbar "Import": copies a shared flow file into the user's flows and opens it.
+        /// <para>ツールバー「インポート」: 共有されたフローファイルをユーザーのフローにコピーして開く。</para>
+        /// </summary>
         private void btnImport_Click(object sender, EventArgs e) { ImportDocument(); }
-        /// <summary>Toolbar "Export": writes a copy of the flow to a file to give to others.</summary>
+        /// <summary>
+        /// Toolbar "Export": writes a copy of the flow to a file to give to others.
+        /// <para>ツールバー「エクスポート」: 他の人に渡すため、フローのコピーをファイルに書き込む。</para>
+        /// </summary>
         private void btnExport_Click(object sender, EventArgs e) { ExportDocument(); }
-        /// <summary>Toolbar "Undo": reverts the last edit.</summary>
+        /// <summary>
+        /// Toolbar "Undo": reverts the last edit.
+        /// <para>ツールバー「元に戻す」: 直前の編集を取り消す。</para>
+        /// </summary>
         private void btnUndo_Click(object sender, EventArgs e) { Undo(); }
-        /// <summary>Toolbar "Redo": reapplies the last undone edit.</summary>
+        /// <summary>
+        /// Toolbar "Redo": reapplies the last undone edit.
+        /// <para>ツールバー「やり直し」: 直前に取り消した編集をもう一度適用する。</para>
+        /// </summary>
         private void btnRedo_Click(object sender, EventArgs e) { Redo(); }
-        /// <summary>Toolbar "Run": starts the flow.</summary>
+        /// <summary>
+        /// Toolbar "Run": starts the flow.
+        /// <para>ツールバー「実行」: フローを開始する。</para>
+        /// </summary>
         private void btnRun_Click(object sender, EventArgs e) { RunFlow(); }
-        /// <summary>Toolbar "Stop": cancels the running flow.</summary>
+        /// <summary>
+        /// Toolbar "Stop": cancels the running flow.
+        /// <para>ツールバー「停止」: 実行中のフローをキャンセルする。</para>
+        /// </summary>
         private void btnStop_Click(object sender, EventArgs e) { StopFlow(); }
-        /// <summary>Toolbar / context menu "Move up": moves the selected step up within its list.</summary>
+        /// <summary>
+        /// Toolbar / context menu "Move up": moves the selected step up within its list.
+        /// <para>ツールバー / コンテキストメニュー「上へ移動」: 選択中のステップをリスト内で上へ移動する。</para>
+        /// </summary>
         private void btnUp_Click(object sender, EventArgs e) { MoveSelected(-1); }
-        /// <summary>Toolbar / context menu "Move down": moves the selected step down within its list.</summary>
+        /// <summary>
+        /// Toolbar / context menu "Move down": moves the selected step down within its list.
+        /// <para>ツールバー / コンテキストメニュー「下へ移動」: 選択中のステップをリスト内で下へ移動する。</para>
+        /// </summary>
         private void btnDown_Click(object sender, EventArgs e) { MoveSelected(1); }
-        /// <summary>Toolbar / context menu "Duplicate": copies the selected step.</summary>
+        /// <summary>
+        /// Toolbar / context menu "Duplicate": copies the selected step.
+        /// <para>ツールバー / コンテキストメニュー「複製」: 選択中のステップをコピーする。</para>
+        /// </summary>
         private void btnDuplicate_Click(object sender, EventArgs e) { DuplicateSelected(); }
-        /// <summary>Toolbar / context menu "Enable/disable": toggles the selected step.</summary>
+        /// <summary>
+        /// Toolbar / context menu "Enable/disable": toggles the selected step.
+        /// <para>ツールバー / コンテキストメニュー「有効/無効」: 選択中のステップを切り替える。</para>
+        /// </summary>
         private void btnToggle_Click(object sender, EventArgs e) { ToggleSelected(); }
-        /// <summary>Toolbar / context menu "Delete": removes the selected step.</summary>
+        /// <summary>
+        /// Toolbar / context menu "Delete": removes the selected step.
+        /// <para>ツールバー / コンテキストメニュー「削除」: 選択中のステップを削除する。</para>
+        /// </summary>
         private void btnDelete_Click(object sender, EventArgs e) { DeleteSelected(); }
-        /// <summary>Toolbar "Log out": closes the window and goes back to the login.</summary>
+        /// <summary>
+        /// Toolbar "Log out": closes the window and goes back to the login.
+        /// <para>ツールバー「ログアウト」: ウィンドウを閉じてログインに戻る。</para>
+        /// </summary>
         private void btnLogout_Click(object sender, EventArgs e) { LogOut(); }
-        /// <summary>Toolbar "Help": shows the expression help.</summary>
+        /// <summary>
+        /// Toolbar "Help": shows the expression help.
+        /// <para>ツールバー「ヘルプ」: 式のヘルプを表示する。</para>
+        /// </summary>
         private void btnHelp_Click(object sender, EventArgs e) { ShowHelp(); }
 
-        /// <summary>Applies the new step delay at once, even while a flow is running.</summary>
+        /// <summary>
+        /// Applies the new step delay at once, even while a flow is running.
+        /// <para>新しいステップ間の待ち時間を、フローの実行中でもすぐに適用する。</para>
+        /// </summary>
         private void cmbDelay_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (_ctx != null) _ctx.StepDelayMs = SelectedDelay();
         }
 
-        /// <summary>Context menu "Add": the item name is "mnuAdd" plus the step type to add.</summary>
+        /// <summary>
+        /// Context menu "Add": the item name is "mnuAdd" plus the step type to add.
+        /// <para>コンテキストメニュー「追加」: 項目名は "mnuAdd" に追加するステップの型を付けたもの。</para>
+        /// </summary>
         private void mnuAddAction_Click(object sender, EventArgs e)
         {
             var type = ActionType(((ToolStripItem)sender).Name.Substring("mnuAdd".Length));
             if (type != null) AddAtSelection(type);
         }
 
-        /// <summary>Enables only the context menu items that make sense for the current selection.</summary>
+        /// <summary>
+        /// Enables only the context menu items that make sense for the current selection.
+        /// <para>現在の選択に対して意味のあるコンテキストメニュー項目だけを有効にする。</para>
+        /// </summary>
         private void cmsFlow_Opening(object sender, CancelEventArgs e)
         {
             bool hasStep = SelectedStep != null && !_running;
@@ -310,106 +421,160 @@ namespace SimAutomate
             mnuMoveUp.Enabled = mnuMoveDown.Enabled = mnuDuplicate.Enabled = mnuToggle.Enabled = mnuDelete.Enabled = hasStep;
         }
 
-        /// <summary>Clears the output panel.</summary>
+        /// <summary>
+        /// Clears the output panel.
+        /// <para>出力パネルをクリアする。</para>
+        /// </summary>
         private void mnuClearLog_Click(object sender, EventArgs e)
         {
             rtbLog.Clear();
             _logLines = 0;
         }
 
-        /// <summary>Copies the whole output to the clipboard.</summary>
+        /// <summary>
+        /// Copies the whole output to the clipboard.
+        /// <para>出力全体をクリップボードにコピーする。</para>
+        /// </summary>
         private void mnuCopyLog_Click(object sender, EventArgs e)
         {
             if (rtbLog.TextLength > 0) Clipboard.SetText(rtbLog.Text);
         }
 
-        /// <summary>Writes the welcome text once the form is visible.</summary>
+        /// <summary>
+        /// Writes the welcome text once the form is visible.
+        /// <para>フォームが表示されたら、ようこそメッセージを書き込む。</para>
+        /// </summary>
         private void MainForm_Shown(object sender, EventArgs e)
         {
             Log(L.T("Welcome"), Color.Gray);
         }
 
-        // ================================================================== toolbox handlers
+        // ================================================================== toolbox handlers / ツールボックスのハンドラー
 
-        /// <summary>Keeps the toolbox categories always expanded.</summary>
+        /// <summary>
+        /// Keeps the toolbox categories always expanded.
+        /// <para>ツールボックスのカテゴリを常に展開したままにする。</para>
+        /// </summary>
         private void tvActions_BeforeCollapse(object sender, TreeViewCancelEventArgs e) { e.Cancel = true; }
 
-        /// <summary>Adds the double-clicked action to the flow.</summary>
+        /// <summary>
+        /// Adds the double-clicked action to the flow.
+        /// <para>ダブルクリックされたアクションをフローに追加する。</para>
+        /// </summary>
         private void tvActions_NodeMouseDoubleClick(object sender, TreeNodeMouseClickEventArgs e)
         {
             var type = ActionType(e.Node.Name);
             if (type != null) AddAtSelection(type);
         }
 
-        /// <summary>Adds the selected action to the flow when Enter is pressed.</summary>
+        /// <summary>
+        /// Adds the selected action to the flow when Enter is pressed.
+        /// <para>Enter キーが押されたら、選択中のアクションをフローに追加する。</para>
+        /// </summary>
         private void tvActions_KeyDown(object sender, KeyEventArgs e)
         {
             var type = tvActions.SelectedNode == null ? null : ActionType(tvActions.SelectedNode.Name);
             if (e.KeyCode == Keys.Enter && type != null) { AddAtSelection(type); e.Handled = true; }
         }
 
-        /// <summary>Starts dragging a new action from the toolbox.</summary>
+        /// <summary>
+        /// Starts dragging a new action from the toolbox.
+        /// <para>ツールボックスから新しいアクションのドラッグを開始する。</para>
+        /// </summary>
         private void tvActions_ItemDrag(object sender, ItemDragEventArgs e)
         {
             var type = ActionType(((TreeNode)e.Item).Name);
             if (type != null && !_running) tvActions.DoDragDrop(new DragPayload { NewType = type }, DragDropEffects.Copy);
         }
 
-        // ================================================================== flow tree handlers
+        // ================================================================== flow tree handlers / フローツリーのハンドラー
 
-        /// <summary>Shows the newly selected step in the Properties panel.</summary>
+        /// <summary>
+        /// Shows the newly selected step in the Properties panel.
+        /// <para>新しく選択されたステップをプロパティパネルに表示する。</para>
+        /// </summary>
         private void tvFlow_AfterSelect(object sender, TreeViewEventArgs e) { OnSelectionChanged(); }
 
-        /// <summary>Remembers a node the user collapsed, so a tree rebuild keeps it collapsed.</summary>
+        /// <summary>
+        /// Remembers a node the user collapsed, so a tree rebuild keeps it collapsed.
+        /// <para>ユーザーが折りたたんだノードを記憶し、ツリーを再構築しても折りたたんだままにする。</para>
+        /// </summary>
         private void tvFlow_AfterCollapse(object sender, TreeViewEventArgs e) { if (!_rebuilding) _collapsed.Add(KeyOf(e.Node)); }
 
-        /// <summary>Forgets the collapsed state of a node the user expanded.</summary>
+        /// <summary>
+        /// Forgets the collapsed state of a node the user expanded.
+        /// <para>ユーザーが展開したノードの折りたたみ状態を忘れる。</para>
+        /// </summary>
         private void tvFlow_AfterExpand(object sender, TreeViewEventArgs e) { if (!_rebuilding) _collapsed.Remove(KeyOf(e.Node)); }
 
-        /// <summary>Clears the selection on an empty area; a right-click also selects the node under the mouse.</summary>
+        /// <summary>
+        /// Clears the selection on an empty area; a right-click also selects the node under the mouse.
+        /// <para>空の領域をクリックすると選択を解除する。右クリックではマウスの下のノードも選択する。</para>
+        /// </summary>
         private void tvFlow_MouseDown(object sender, MouseEventArgs e)
         {
             var node = NodeAtY(e.Y);
-            if (node == null) tvFlow.SelectedNode = null; // click on empty area = "append to end"
+            if (node == null) tvFlow.SelectedNode = null; // click on empty area = "append to end" / 空の領域のクリック = 「末尾に追加」
             else if (e.Button == MouseButtons.Right) tvFlow.SelectedNode = node;
             OnSelectionChanged();
         }
 
-        /// <summary>Starts dragging an existing step to another place.</summary>
+        /// <summary>
+        /// Starts dragging an existing step to another place.
+        /// <para>既存のステップを別の場所へドラッグし始める。</para>
+        /// </summary>
         private void tvFlow_ItemDrag(object sender, ItemDragEventArgs e)
         {
             var tag = TagOf((TreeNode)e.Item);
             if (tag != null && tag.Step != null && !_running) tvFlow.DoDragDrop(new DragPayload { Moving = tag.Step }, DragDropEffects.Move);
         }
 
-        /// <summary>Moves the focus to the Properties panel to edit the double-clicked step.</summary>
+        /// <summary>
+        /// Moves the focus to the Properties panel to edit the double-clicked step.
+        /// <para>ダブルクリックされたステップを編集するため、フォーカスをプロパティパネルに移す。</para>
+        /// </summary>
         private void tvFlow_NodeMouseDoubleClick(object sender, TreeNodeMouseClickEventArgs e)
         {
             var t = TagOf(e.Node);
             if (t != null && t.Step != null) pgProps.Focus();
         }
 
-        /// <summary>Removes the drop highlight when the drag leaves the tree.</summary>
+        /// <summary>
+        /// Removes the drop highlight when the drag leaves the tree.
+        /// <para>ドラッグがツリーの外に出たら、ドロップ先の強調表示を消す。</para>
+        /// </summary>
         private void tvFlow_DragLeave(object sender, EventArgs e) { SetDropHighlight(null); }
 
-        /// <summary>Records an undo point and refreshes the tree after a property was edited.</summary>
+        /// <summary>
+        /// Records an undo point and refreshes the tree after a property was edited.
+        /// <para>プロパティが編集されたら、元に戻すポイントを記録してツリーを更新する。</para>
+        /// </summary>
         private void pgProps_PropertyValueChanged(object s, PropertyValueChangedEventArgs e)
         {
             CommitChange(false);
             RefreshNodes();
         }
 
-        /// <summary>Updates the UI periodically while a flow is running.</summary>
+        /// <summary>
+        /// Updates the UI periodically while a flow is running.
+        /// <para>フローの実行中、定期的に UI を更新する。</para>
+        /// </summary>
         private void tmrRun_Tick(object sender, EventArgs e) { PumpRunState(); }
 
-        // ================================================================== tree
+        // ================================================================== tree / ツリー
 
-        /// <summary>The flow data attached to a tree node; null if there is none.</summary>
+        /// <summary>
+        /// The flow data attached to a tree node; null if there is none.
+        /// <para>ツリーノードに関連付けられたフローのデータ。なければ null。</para>
+        /// </summary>
         private static NodeTag TagOf(TreeNode node) { return node == null ? null : node.Tag as NodeTag; }
 
         private Step SelectedStep { get { var t = TagOf(tvFlow.SelectedNode); return t == null ? null : t.Step; } }
 
-        /// <summary>Object identifying a node across rebuilds: its step, or the step list of a branch.</summary>
+        /// <summary>
+        /// Object identifying a node across rebuilds: its step, or the step list of a branch.
+        /// <para>再構築をまたいでノードを識別するオブジェクト: そのステップ、または分岐のステップリスト。</para>
+        /// </summary>
         private static object KeyOf(TreeNode node)
         {
             var t = TagOf(node);
@@ -417,7 +582,10 @@ namespace SimAutomate
             return (object)t.Step ?? t.Container;
         }
 
-        /// <summary>Recreates the whole flow tree, then selects the given step or, if none is given, the node at the given path.</summary>
+        /// <summary>
+        /// Recreates the whole flow tree, then selects the given step or, if none is given, the node at the given path.
+        /// <para>フローツリー全体を作り直し、指定されたステップを選択する。指定がなければ、指定されたパスのノードを選択する。</para>
+        /// </summary>
         private void RebuildTree(Step select = null, int[] selectPath = null)
         {
             _rebuilding = true;
@@ -446,7 +614,10 @@ namespace SimAutomate
             OnSelectionChanged();
         }
 
-        /// <summary>Adds a node for each step in the list, including nested steps. loopDepth is the number of enclosing loops.</summary>
+        /// <summary>
+        /// Adds a node for each step in the list, including nested steps. loopDepth is the number of enclosing loops.
+        /// <para>リスト内の各ステップのノードを、入れ子のステップも含めて追加する。loopDepth は囲んでいるループの数。</para>
+        /// </summary>
         private void AddStepNodes(TreeNodeCollection nodes, List<Step> list, int loopDepth)
         {
             foreach (var step in list)
@@ -471,7 +642,10 @@ namespace SimAutomate
             }
         }
 
-        /// <summary>Creates the Then or Else node of an If step, with its steps.</summary>
+        /// <summary>
+        /// Creates the Then or Else node of an If step, with its steps.
+        /// <para>If ステップの Then または Else ノードを、そのステップ群と一緒に作成する。</para>
+        /// </summary>
         private TreeNode BranchNode(string text, List<Step> list, int loopDepth)
         {
             var node = new TreeNode(text) { ForeColor = Color.FromArgb(150, 60, 160), Tag = new NodeTag { Container = list } };
@@ -480,13 +654,19 @@ namespace SimAutomate
             return node;
         }
 
-        /// <summary>Creates the grey hint node shown inside an empty block.</summary>
+        /// <summary>
+        /// Creates the grey hint node shown inside an empty block.
+        /// <para>空のブロック内に表示するグレーのヒントノードを作成する。</para>
+        /// </summary>
         private static TreeNode Placeholder(List<Step> list)
         {
             return new TreeNode(L.T("Tree_Placeholder")) { ForeColor = Color.Silver, Tag = new NodeTag { Container = list } };
         }
 
-        /// <summary>Expands all nodes except those the user collapsed.</summary>
+        /// <summary>
+        /// Expands all nodes except those the user collapsed.
+        /// <para>ユーザーが折りたたんだもの以外のすべてのノードを展開する。</para>
+        /// </summary>
         private void ApplyExpansion(TreeNodeCollection nodes)
         {
             foreach (TreeNode n in nodes)
@@ -497,7 +677,10 @@ namespace SimAutomate
             }
         }
 
-        /// <summary>Validation errors of one step, including Break / Continue used outside a loop.</summary>
+        /// <summary>
+        /// Validation errors of one step, including Break / Continue used outside a loop.
+        /// <para>1 つのステップの検証エラー。ループの外で使われた Break / Continue も含む。</para>
+        /// </summary>
         private static List<string> ErrorsOf(Step step, int loopDepth)
         {
             var errors = new List<string>();
@@ -507,7 +690,10 @@ namespace SimAutomate
             return errors;
         }
 
-        /// <summary>Sets the text, colour and error tooltip of a step's node.</summary>
+        /// <summary>
+        /// Sets the text, colour and error tooltip of a step's node.
+        /// <para>ステップのノードの文字列、色、エラーのツールチップを設定する。</para>
+        /// </summary>
         private static void StyleNode(TreeNode node, Step step, int loopDepth)
         {
             var text = new StringBuilder(step.Title);
@@ -521,14 +707,20 @@ namespace SimAutomate
             node.ToolTipText = errors.Count > 0 ? string.Join("\n", errors) : "";
         }
 
-        /// <summary>Refreshes text/colour of all nodes without rebuilding (keeps scroll position).</summary>
+        /// <summary>
+        /// Refreshes text/colour of all nodes without rebuilding (keeps scroll position).
+        /// <para>再構築せずに全ノードの文字列と色を更新する（スクロール位置を保つ）。</para>
+        /// </summary>
         private void RefreshNodes()
         {
             RefreshNodes(tvFlow.Nodes, 0);
             OnSelectionChanged();
         }
 
-        /// <summary>Restyles the given nodes and their children, keeping track of the loop depth.</summary>
+        /// <summary>
+        /// Restyles the given nodes and their children, keeping track of the loop depth.
+        /// <para>指定されたノードとその子のスタイルを更新する。ループの深さも追跡する。</para>
+        /// </summary>
         private void RefreshNodes(TreeNodeCollection nodes, int loopDepth)
         {
             foreach (TreeNode n in nodes)
@@ -539,7 +731,10 @@ namespace SimAutomate
             }
         }
 
-        /// <summary>Position of a node as child indexes from the root. Still usable after the tree is rebuilt.</summary>
+        /// <summary>
+        /// Position of a node as child indexes from the root. Still usable after the tree is rebuilt.
+        /// <para>ルートからの子のインデックスで表したノードの位置。ツリーを再構築した後も使える。</para>
+        /// </summary>
         private static int[] PathOf(TreeNode node)
         {
             var path = new List<int>();
@@ -547,7 +742,10 @@ namespace SimAutomate
             return path.ToArray();
         }
 
-        /// <summary>Finds the node at a path from PathOf; if it no longer exists, the deepest ancestor that does.</summary>
+        /// <summary>
+        /// Finds the node at a path from PathOf; if it no longer exists, the deepest ancestor that does.
+        /// <para>PathOf のパスにあるノードを探す。もう存在しなければ、存在する最も深い祖先を返す。</para>
+        /// </summary>
         private TreeNode NodeFromPath(int[] path)
         {
             TreeNodeCollection nodes = tvFlow.Nodes;
@@ -561,7 +759,10 @@ namespace SimAutomate
             return node;
         }
 
-        /// <summary>Visible node at a vertical position, at any horizontal position; null below the last node.</summary>
+        /// <summary>
+        /// Visible node at a vertical position, at any horizontal position; null below the last node.
+        /// <para>縦方向の位置にある表示中のノード（横方向の位置は問わない）。最後のノードより下なら null。</para>
+        /// </summary>
         private TreeNode NodeAtY(int y)
         {
             for (var n = tvFlow.TopNode; n != null; n = n.NextVisibleNode)
@@ -572,7 +773,10 @@ namespace SimAutomate
             return null;
         }
 
-        /// <summary>Updates the Properties panel, hint text and buttons for the selected node.</summary>
+        /// <summary>
+        /// Updates the Properties panel, hint text and buttons for the selected node.
+        /// <para>選択中のノードに合わせて、プロパティパネル、ヒント文字列、ボタンを更新する。</para>
+        /// </summary>
         private void OnSelectionChanged()
         {
             var step = SelectedStep;
@@ -594,7 +798,10 @@ namespace SimAutomate
             UpdateCommands();
         }
 
-        /// <summary>Enables or disables buttons and panels for the current selection and run state.</summary>
+        /// <summary>
+        /// Enables or disables buttons and panels for the current selection and run state.
+        /// <para>現在の選択と実行状態に合わせて、ボタンとパネルを有効または無効にする。</para>
+        /// </summary>
         private void UpdateCommands()
         {
             bool edit = !_running, hasStep = SelectedStep != null;
@@ -608,9 +815,12 @@ namespace SimAutomate
             pgProps.Enabled = edit;
         }
 
-        // ================================================================== editing
+        // ================================================================== editing / 編集
 
-        /// <summary>Where a new step goes for the current selection: inside blocks, otherwise after the selected step.</summary>
+        /// <summary>
+        /// Where a new step goes for the current selection: inside blocks, otherwise after the selected step.
+        /// <para>現在の選択に対して新しいステップが入る場所: ブロックの中、それ以外は選択中のステップの後。</para>
+        /// </summary>
         private void InsertionPoint(out List<Step> list, out int index)
         {
             var t = TagOf(tvFlow.SelectedNode);
@@ -619,7 +829,10 @@ namespace SimAutomate
             list = t.Owner; index = list.IndexOf(t.Step) + 1;
         }
 
-        /// <summary>Adds a new step of the given type at the insertion point of the current selection.</summary>
+        /// <summary>
+        /// Adds a new step of the given type at the insertion point of the current selection.
+        /// <para>現在の選択の挿入位置に、指定された型の新しいステップを追加する。</para>
+        /// </summary>
         private void AddAtSelection(Type type)
         {
             if (_running) return;
@@ -628,7 +841,10 @@ namespace SimAutomate
             Insert(CreateStep(type), list, index);
         }
 
-        /// <summary>Inserts a step into a list (index is clamped to the valid range), records the change and selects the step.</summary>
+        /// <summary>
+        /// Inserts a step into a list (index is clamped to the valid range), records the change and selects the step.
+        /// <para>ステップをリストに挿入し（インデックスは有効な範囲に収める）、変更を記録してそのステップを選択する。</para>
+        /// </summary>
         private void Insert(Step step, List<Step> list, int index)
         {
             list.Insert(Math.Max(0, Math.Min(index, list.Count)), step);
@@ -636,7 +852,10 @@ namespace SimAutomate
             SetStatus(L.F("Status_Added", step.Title));
         }
 
-        /// <summary>Moves the selected step within its list: -1 = up, 1 = down.</summary>
+        /// <summary>
+        /// Moves the selected step within its list: -1 = up, 1 = down.
+        /// <para>選択中のステップをリスト内で移動する: -1 = 上、1 = 下。</para>
+        /// </summary>
         private void MoveSelected(int delta)
         {
             var step = SelectedStep;
@@ -649,7 +868,10 @@ namespace SimAutomate
             CommitChange(true, step);
         }
 
-        /// <summary>Moves a step to a position in any list, refusing to move a block into itself.</summary>
+        /// <summary>
+        /// Moves a step to a position in any list, refusing to move a block into itself.
+        /// <para>ステップを任意のリストの位置へ移動する。ブロックをそれ自身の中へ移動することは拒否する。</para>
+        /// </summary>
         private void MoveStep(Step step, List<Step> target, int index)
         {
             if (FlowDocument.ContainsList(step, target)) { SetStatus(L.T("Status_CantMoveIntoSelf")); return; }
@@ -662,7 +884,10 @@ namespace SimAutomate
             CommitChange(true, step);
         }
 
-        /// <summary>Inserts a copy of the selected step right after it.</summary>
+        /// <summary>
+        /// Inserts a copy of the selected step right after it.
+        /// <para>選択中のステップのコピーをその直後に挿入する。</para>
+        /// </summary>
         private void DuplicateSelected()
         {
             var step = SelectedStep;
@@ -671,7 +896,10 @@ namespace SimAutomate
             Insert(FlowDocument.Clone(step), list, list.IndexOf(step) + 1);
         }
 
-        /// <summary>Enables or disables the selected step.</summary>
+        /// <summary>
+        /// Enables or disables the selected step.
+        /// <para>選択中のステップを有効または無効にする。</para>
+        /// </summary>
         private void ToggleSelected()
         {
             var step = SelectedStep;
@@ -682,7 +910,10 @@ namespace SimAutomate
             pgProps.Refresh();
         }
 
-        /// <summary>Deletes the selected step and selects a neighbour, or the parent block if the list is now empty.</summary>
+        /// <summary>
+        /// Deletes the selected step and selects a neighbour, or the parent block if the list is now empty.
+        /// <para>選択中のステップを削除し、隣のステップを選択する。リストが空になった場合は親のブロックを選択する。</para>
+        /// </summary>
         private void DeleteSelected()
         {
             var step = SelectedStep;
@@ -696,7 +927,10 @@ namespace SimAutomate
             SetStatus(L.F("Status_Deleted", step.Title));
         }
 
-        /// <summary>Records an undo point if the document changed, then refreshes the view.</summary>
+        /// <summary>
+        /// Records an undo point if the document changed, then refreshes the view.
+        /// <para>ドキュメントが変更されていれば元に戻すポイントを記録し、表示を更新する。</para>
+        /// </summary>
         private void CommitChange(bool rebuild, Step select = null, int[] selectPath = null)
         {
             string xml = _doc.ToXml();
@@ -711,12 +945,21 @@ namespace SimAutomate
             UpdateCommands();
         }
 
-        /// <summary>Goes back to the state before the last edit.</summary>
+        /// <summary>
+        /// Goes back to the state before the last edit.
+        /// <para>直前の編集の前の状態に戻る。</para>
+        /// </summary>
         private void Undo() { Restore(_undo, _redo, "Status_UndoDone"); }
-        /// <summary>Reapplies the last undone edit.</summary>
+        /// <summary>
+        /// Reapplies the last undone edit.
+        /// <para>直前に取り消した編集をもう一度適用する。</para>
+        /// </summary>
         private void Redo() { Restore(_redo, _undo, "Status_RedoDone"); }
 
-        /// <summary>Loads the latest snapshot of one history stack and saves the current state on the other.</summary>
+        /// <summary>
+        /// Loads the latest snapshot of one history stack and saves the current state on the other.
+        /// <para>一方の履歴スタックから最新のスナップショットを読み込み、現在の状態をもう一方に保存する。</para>
+        /// </summary>
         private void Restore(Stack<string> from, Stack<string> to, string statusKey)
         {
             if (_running || from.Count == 0) return;
@@ -730,15 +973,21 @@ namespace SimAutomate
             SetStatus(L.T(statusKey));
         }
 
-        // ================================================================== drag & drop
+        // ================================================================== drag & drop / ドラッグ アンド ドロップ
 
-        /// <summary>The dragged action or step; null if something else is being dragged.</summary>
+        /// <summary>
+        /// The dragged action or step; null if something else is being dragged.
+        /// <para>ドラッグされているアクションまたはステップ。それ以外がドラッグされていれば null。</para>
+        /// </summary>
         private static DragPayload PayloadOf(DragEventArgs e)
         {
             return e.Data.GetDataPresent(typeof(DragPayload)) ? (DragPayload)e.Data.GetData(typeof(DragPayload)) : null;
         }
 
-        /// <summary>Works out where a drop at the given point goes: before, after or inside the node under it.</summary>
+        /// <summary>
+        /// Works out where a drop at the given point goes: before, after or inside the node under it.
+        /// <para>指定された位置へのドロップの行き先を求める: その下にあるノードの前、後、または中。</para>
+        /// </summary>
         private DropTarget GetDropTarget(Point pt)
         {
             var node = NodeAtY(pt.Y);
@@ -757,13 +1006,17 @@ namespace SimAutomate
             return new DropTarget { List = t.Owner, Index = idx + 1, Node = node, Where = L.F("Drop_After", t.Step.Title) };
         }
 
-        /// <summary>Scrolls near the edges, highlights the drop target and rejects invalid targets.</summary>
+        /// <summary>
+        /// Scrolls near the edges, highlights the drop target and rejects invalid targets.
+        /// <para>端の近くでスクロールし、ドロップ先を強調表示し、無効なドロップ先を拒否する。</para>
+        /// </summary>
         private void tvFlow_DragOver(object sender, DragEventArgs e)
         {
             var p = PayloadOf(e);
             var pt = tvFlow.PointToClient(new Point(e.X, e.Y));
 
             // auto-scroll near the edges
+            // 端の近くで自動スクロールする
             var hover = NodeAtY(pt.Y);
             if (pt.Y < 20 && tvFlow.TopNode != null && tvFlow.TopNode.PrevVisibleNode != null) tvFlow.TopNode.PrevVisibleNode.EnsureVisible();
             else if (pt.Y > tvFlow.ClientSize.Height - 20 && hover != null && hover.NextVisibleNode != null) hover.NextVisibleNode.EnsureVisible();
@@ -780,7 +1033,10 @@ namespace SimAutomate
             SetStatus(L.F(p.Moving != null ? "Drag_Move" : "Drag_Insert", target.Where));
         }
 
-        /// <summary>Inserts the new action or moves the dragged step to the drop target.</summary>
+        /// <summary>
+        /// Inserts the new action or moves the dragged step to the drop target.
+        /// <para>新しいアクションを挿入するか、ドラッグされたステップをドロップ先へ移動する。</para>
+        /// </summary>
         private void tvFlow_DragDrop(object sender, DragEventArgs e)
         {
             SetDropHighlight(null);
@@ -793,7 +1049,10 @@ namespace SimAutomate
             tvFlow.Focus();
         }
 
-        /// <summary>Moves the blue drop highlight to the given node; null removes it.</summary>
+        /// <summary>
+        /// Moves the blue drop highlight to the given node; null removes it.
+        /// <para>青いドロップ先の強調表示を指定されたノードへ移す。null なら消す。</para>
+        /// </summary>
         private void SetDropHighlight(TreeNode node)
         {
             if (_dropNode == node) return;
@@ -802,9 +1061,12 @@ namespace SimAutomate
             if (node != null) node.BackColor = Color.FromArgb(200, 225, 255);
         }
 
-        // ================================================================== files
+        // ================================================================== files / ファイル
 
-        /// <summary>Makes a document the current one and resets the undo history. path is null for an unsaved flow.</summary>
+        /// <summary>
+        /// Makes a document the current one and resets the undo history. path is null for an unsaved flow.
+        /// <para>ドキュメントを現在のものにし、元に戻す履歴をリセットする。保存されていないフローでは path は null。</para>
+        /// </summary>
         private void LoadDocument(FlowDocument doc, string path)
         {
             _doc = doc;
@@ -818,7 +1080,10 @@ namespace SimAutomate
             if (path != null) RememberLastFlow(path);
         }
 
-        /// <summary>Opens the user's last flow; falls back to the sample flow if there is none or it cannot be read.</summary>
+        /// <summary>
+        /// Opens the user's last flow; falls back to the sample flow if there is none or it cannot be read.
+        /// <para>ユーザーの最後のフローを開く。ないか読めない場合はサンプルフローにする。</para>
+        /// </summary>
         private void LoadStartupDocument()
         {
             try
@@ -834,11 +1099,15 @@ namespace SimAutomate
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException || ex is InvalidOperationException)
             {
                 // Unreadable folder or damaged file: start with the sample instead of failing to start.
+                // フォルダーが読めないかファイルが壊れている: 起動に失敗する代わりにサンプルで開始する。
             }
             LoadDocument(FlowDocument.CreateSample(), null);
         }
 
-        /// <summary>Records the flow to reopen at the user's next login. Failing to record it is not worth an error.</summary>
+        /// <summary>
+        /// Records the flow to reopen at the user's next login. Failing to record it is not worth an error.
+        /// <para>ユーザーの次回のログイン時に開き直すフローを記録する。記録に失敗してもエラーにするほどではない。</para>
+        /// </summary>
         private void RememberLastFlow(string path)
         {
             try { _library.LastFlow = path; }
@@ -847,14 +1116,20 @@ namespace SimAutomate
 
         private bool IsDirty { get { return _currentXml != _savedXml; } }
 
-        /// <summary>Shows the file name, unsaved mark (*) and running state in the title bar.</summary>
+        /// <summary>
+        /// Shows the file name, unsaved mark (*) and running state in the title bar.
+        /// <para>タイトルバーにファイル名、未保存の印（*）、実行状態を表示する。</para>
+        /// </summary>
         private void UpdateTitle()
         {
             string name = _filePath == null ? L.T("Title_Untitled") : Path.GetFileName(_filePath);
             Text = name + (IsDirty ? " *" : "") + " - SimAutomate" + (_running ? " " + L.T("Title_Running") : "");
         }
 
-        /// <summary>Offers to save unsaved changes. Returns false if the user cancels or the save does not succeed.</summary>
+        /// <summary>
+        /// Offers to save unsaved changes. Returns false if the user cancels or the save does not succeed.
+        /// <para>未保存の変更の保存を提案する。ユーザーがキャンセルするか保存に失敗すると false を返す。</para>
+        /// </summary>
         private bool ConfirmDiscard()
         {
             if (!IsDirty) return true;
@@ -863,7 +1138,10 @@ namespace SimAutomate
             return r == DialogResult.No || SaveDocument(false);
         }
 
-        /// <summary>Starts an empty flow after checking for unsaved changes.</summary>
+        /// <summary>
+        /// Starts an empty flow after checking for unsaved changes.
+        /// <para>未保存の変更を確認してから空のフローを開始する。</para>
+        /// </summary>
         private void NewDocument()
         {
             if (_running || !ConfirmDiscard()) return;
@@ -871,7 +1149,10 @@ namespace SimAutomate
             SetStatus(L.T("Status_NewFlow"));
         }
 
-        /// <summary>Asks for a file and loads it after checking for unsaved changes.</summary>
+        /// <summary>
+        /// Asks for a file and loads it after checking for unsaved changes.
+        /// <para>未保存の変更を確認してから、ファイルを尋ねて読み込む。</para>
+        /// </summary>
         private void OpenDocument()
         {
             if (_running || !ConfirmDiscard()) return;
@@ -890,7 +1171,10 @@ namespace SimAutomate
             }
         }
 
-        /// <summary>The user's Flows folder, created if needed; null (the dialog's own default) if it cannot be created.</summary>
+        /// <summary>
+        /// The user's Flows folder, created if needed; null (the dialog's own default) if it cannot be created.
+        /// <para>ユーザーの Flows フォルダー（必要なら作成する）。作成できなければ null（ダイアログ自身の既定値）。</para>
+        /// </summary>
         private string LibraryDirectory()
         {
             try
@@ -904,7 +1188,10 @@ namespace SimAutomate
             }
         }
 
-        /// <summary>Asks for a flow file from someone else, copies it into the user's flows and opens the copy.</summary>
+        /// <summary>
+        /// Asks for a flow file from someone else, copies it into the user's flows and opens the copy.
+        /// <para>他の人のフローファイルを尋ね、ユーザーのフローにコピーして、そのコピーを開く。</para>
+        /// </summary>
         private void ImportDocument()
         {
             if (_running || !ConfirmDiscard()) return;
@@ -927,6 +1214,10 @@ namespace SimAutomate
         /// <summary>
         /// Writes a copy of the current flow, including unsaved changes, to a file of the user's choice.
         /// The flow stays linked to its own file, so this does not count as saving it.
+        /// <para>
+        /// 未保存の変更も含め、現在のフローのコピーをユーザーが選んだファイルに書き込む。
+        /// フローは自身のファイルに関連付けられたままなので、これは保存とはみなさない。
+        /// </para>
         /// </summary>
         private void ExportDocument()
         {
@@ -947,7 +1238,10 @@ namespace SimAutomate
             }
         }
 
-        /// <summary>Saves the flow, asking for a file name if needed or if saveAs is set. Returns true if it was saved.</summary>
+        /// <summary>
+        /// Saves the flow, asking for a file name if needed or if saveAs is set. Returns true if it was saved.
+        /// <para>フローを保存する。必要な場合や saveAs が指定された場合はファイル名を尋ねる。保存できれば true を返す。</para>
+        /// </summary>
         private bool SaveDocument(bool saveAs)
         {
             if (_running) return false;
@@ -983,9 +1277,12 @@ namespace SimAutomate
             }
         }
 
-        // ================================================================== running
+        // ================================================================== running / 実行
 
-        /// <summary>Delay before each step in milliseconds, from the toolbar selection.</summary>
+        /// <summary>
+        /// Delay before each step in milliseconds, from the toolbar selection.
+        /// <para>ツールバーの選択による、各ステップの前の待ち時間（ミリ秒）。</para>
+        /// </summary>
         private int SelectedDelay()
         {
             switch (cmbDelay.SelectedIndex)
@@ -998,7 +1295,10 @@ namespace SimAutomate
             }
         }
 
-        /// <summary>Static check of the whole flow before running. Returns the first invalid step.</summary>
+        /// <summary>
+        /// Static check of the whole flow before running. Returns the first invalid step.
+        /// <para>実行前のフロー全体の静的チェック。最初の無効なステップを返す。</para>
+        /// </summary>
         private static Step ValidateFlow(List<Step> list, int loopDepth, List<string> messages)
         {
             Step first = null;
@@ -1019,11 +1319,14 @@ namespace SimAutomate
             return first;
         }
 
-        /// <summary>Validates the flow, runs it on a worker thread and reports the result in the output.</summary>
+        /// <summary>
+        /// Validates the flow, runs it on a worker thread and reports the result in the output.
+        /// <para>フローを検証し、ワーカースレッドで実行して、結果を出力に報告する。</para>
+        /// </summary>
         private async void RunFlow()
         {
             if (_running) return;
-            tvFlow.Focus(); // commits any pending edit in the property grid
+            tvFlow.Focus(); // commits any pending edit in the property grid / プロパティグリッドで編集中の内容を確定させる
 
             var problems = new List<string>();
             var bad = ValidateFlow(_doc.Steps, 0, problems);
@@ -1099,13 +1402,19 @@ namespace SimAutomate
             }
         }
 
-        /// <summary>Requests cancellation of the running flow; does nothing if none is running.</summary>
+        /// <summary>
+        /// Requests cancellation of the running flow; does nothing if none is running.
+        /// <para>実行中のフローのキャンセルを要求する。実行中でなければ何もしない。</para>
+        /// </summary>
         private void StopFlow()
         {
             if (_cts != null) _cts.Cancel();
         }
 
-        /// <summary>Selects the step in the tree and scrolls to it.</summary>
+        /// <summary>
+        /// Selects the step in the tree and scrolls to it.
+        /// <para>ツリーでステップを選択し、そこまでスクロールする。</para>
+        /// </summary>
         private void SelectStep(Step step)
         {
             TreeNode node;
@@ -1117,7 +1426,10 @@ namespace SimAutomate
             }
         }
 
-        /// <summary>Moves log lines, the current step highlight and variable values from the worker to the UI.</summary>
+        /// <summary>
+        /// Moves log lines, the current step highlight and variable values from the worker to the UI.
+        /// <para>ログの行、現在のステップの強調表示、変数の値をワーカーから UI へ移す。</para>
+        /// </summary>
         private void PumpRunState()
         {
             FlushLog();
@@ -1132,7 +1444,10 @@ namespace SimAutomate
             UpdateVariables(ctx.SnapshotVariables());
         }
 
-        /// <summary>Moves the yellow "running" highlight to the given node; null removes it.</summary>
+        /// <summary>
+        /// Moves the yellow "running" highlight to the given node; null removes it.
+        /// <para>黄色の「実行中」の強調表示を指定されたノードへ移す。null なら消す。</para>
+        /// </summary>
         private void SetRunHighlight(TreeNode node)
         {
             if (_runNode == node) return;
@@ -1145,7 +1460,10 @@ namespace SimAutomate
             }
         }
 
-        /// <summary>Shows the variables; if the names are unchanged, only changed cells are updated to avoid flicker.</summary>
+        /// <summary>
+        /// Shows the variables; if the names are unchanged, only changed cells are updated to avoid flicker.
+        /// <para>変数を表示する。名前が変わっていなければ、ちらつきを避けるため変わったセルだけを更新する。</para>
+        /// </summary>
         private void UpdateVariables(List<KeyValuePair<string, object>> vars)
         {
             bool sameKeys = lvVars.Items.Count == vars.Count;
@@ -1169,16 +1487,22 @@ namespace SimAutomate
             }
         }
 
-        // ================================================================== output
+        // ================================================================== output / 出力
 
-        /// <summary>Writes a line to the output. Call on the UI thread only.</summary>
+        /// <summary>
+        /// Writes a line to the output. Call on the UI thread only.
+        /// <para>出力に 1 行書き込む。UI スレッドからのみ呼ぶこと。</para>
+        /// </summary>
         private void Log(string text, Color color)
         {
             _logQueue.Enqueue(new LogEntry { Text = text, Color = color });
             FlushLog();
         }
 
-        /// <summary>Writes the queued lines to the output, limiting the lines per call and the total length to stay responsive.</summary>
+        /// <summary>
+        /// Writes the queued lines to the output, limiting the lines per call and the total length to stay responsive.
+        /// <para>キューにたまった行を出力に書き込む。応答性を保つため、1 回あたりの行数と全体の長さを制限する。</para>
+        /// </summary>
         private void FlushLog()
         {
             if (_logQueue.IsEmpty) return;
@@ -1206,7 +1530,10 @@ namespace SimAutomate
             rtbLog.ScrollToCaret();
         }
 
-        /// <summary>Appends one coloured line to the output box.</summary>
+        /// <summary>
+        /// Appends one coloured line to the output box.
+        /// <para>色付きの 1 行を出力ボックスに追加する。</para>
+        /// </summary>
         private void AppendLine(string text, Color color)
         {
             rtbLog.SelectionStart = rtbLog.TextLength;
@@ -1216,19 +1543,28 @@ namespace SimAutomate
             _logLines++;
         }
 
-        /// <summary>Shows a text in the status bar.</summary>
+        /// <summary>
+        /// Shows a text in the status bar.
+        /// <para>ステータスバーに文字列を表示する。</para>
+        /// </summary>
         private void SetStatus(string text) { lblStatus.Text = text; }
 
-        /// <summary>Shows the help text with the list of expression functions.</summary>
+        /// <summary>
+        /// Shows the help text with the list of expression functions.
+        /// <para>式の関数の一覧を含むヘルプを表示する。</para>
+        /// </summary>
         private void ShowHelp()
         {
             MessageBox.Show(this, L.F("Help_Text", string.Join(", ", Expr.FunctionNames)), L.T("Help_Caption"),
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
-        // ================================================================== keyboard & closing
+        // ================================================================== keyboard & closing / キーボードと終了処理
 
-        /// <summary>Handles the keyboard shortcuts; the editing ones only work while the flow tree has the focus.</summary>
+        /// <summary>
+        /// Handles the keyboard shortcuts; the editing ones only work while the flow tree has the focus.
+        /// <para>キーボードショートカットを処理する。編集用のものはフローツリーにフォーカスがあるときだけ動作する。</para>
+        /// </summary>
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
         {
             switch (keyData)
@@ -1256,25 +1592,37 @@ namespace SimAutomate
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
-        /// <summary>True once the window was closed by "Log out" rather than to exit; Program then shows the login again.</summary>
+        /// <summary>
+        /// True once the window was closed by "Log out" rather than to exit; Program then shows the login again.
+        /// <para>終了ではなく「ログアウト」でウィンドウが閉じられたら true。Program はその後もう一度ログインを表示する。</para>
+        /// </summary>
         public bool LoggedOut { get; private set; }
 
-        /// <summary>Set when closing was asked for during a run: the window closes as soon as the run has stopped.</summary>
+        /// <summary>
+        /// Set when closing was asked for during a run: the window closes as soon as the run has stopped.
+        /// <para>実行中に閉じるよう求められたときに設定する。実行が止まりしだいウィンドウを閉じる。</para>
+        /// </summary>
         private bool _closeWhenStopped;
 
-        /// <summary>Closes the window to go back to the login. Unsaved changes and a running flow are handled as when exiting.</summary>
+        /// <summary>
+        /// Closes the window to go back to the login. Unsaved changes and a running flow are handled as when exiting.
+        /// <para>ウィンドウを閉じてログインに戻る。未保存の変更と実行中のフローは、終了時と同じように扱う。</para>
+        /// </summary>
         private void LogOut()
         {
             LoggedOut = true;
             Close();
         }
 
-        /// <summary>Asks before closing (or logging out) while a flow is running or there are unsaved changes.</summary>
+        /// <summary>
+        /// Asks before closing (or logging out) while a flow is running or there are unsaved changes.
+        /// <para>フローの実行中または未保存の変更があるときは、閉じる（またはログアウトする）前に確認する。</para>
+        /// </summary>
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             if (_running)
             {
-                e.Cancel = true; // the window closes once the stopped run has finished (see RunFlow)
+                e.Cancel = true; // the window closes once the stopped run has finished (see RunFlow) / 停止した実行が終わるとウィンドウが閉じる（RunFlow を参照）
                 if (_closeWhenStopped) return;
                 string ask = LoggedOut ? "Ask_StopAndLogout" : "Ask_StopAndExit";
                 if (MessageBox.Show(this, L.T(ask), "SimAutomate", MessageBoxButtons.OKCancel, MessageBoxIcon.Warning) != DialogResult.OK)
