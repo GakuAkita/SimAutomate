@@ -8,7 +8,10 @@ using SimAutomate.Model;
 
 namespace SimAutomate.Tests
 {
-    /// <summary>Runs flows without the UI and checks the output and the variables.</summary>
+    /// <summary>
+    /// Runs flows without the UI and checks the output and the variables.
+    /// <para>UI なしでフローを実行し、出力と変数を確認する。</para>
+    /// </summary>
     [TestClass]
     public class RunTests
     {
@@ -33,6 +36,7 @@ namespace SimAutomate.Tests
             Assert.AreEqual(30.0, Var(ctx, "total"));
             Assert.AreEqual(128.0, Var(ctx, "n"));
             // No ShowMessage callback, so the final message box text goes to the log.
+            // ShowMessage コールバックがないので、最後のメッセージボックスの文字列はログに出力される。
             Assert.AreEqual("Done! Sum of even numbers 1..10 = 30, n = 128", log.Last());
         }
 

@@ -8,24 +8,37 @@ using SimAutomate.Localization;
 
 namespace SimAutomate.Engine
 {
-    /// <summary>Error raised while parsing or evaluating an expression.</summary>
+    /// <summary>
+    /// Error raised while parsing or evaluating an expression.
+    /// <para>式の解析中または評価中に発生するエラー。</para>
+    /// </summary>
     public class ExpressionException : Exception
     {
-        /// <summary>Creates the error with a message that is shown to the user.</summary>
+        /// <summary>
+        /// Creates the error with a message that is shown to the user.
+        /// <para>ユーザーに表示するメッセージ付きでエラーを作成する。</para>
+        /// </summary>
         public ExpressionException(string message) : base(message) { }
     }
 
-    /// <summary>A compiled expression: evaluates against a variable table.</summary>
+    /// <summary>
+    /// A compiled expression: evaluates against a variable table.
+    /// <para>コンパイル済みの式。変数テーブルに対して評価する。</para>
+    /// </summary>
     public delegate object CompiledExpr(IDictionary<string, object> vars);
 
     /// <summary>
     /// Value helpers. Runtime values are always one of: double, string, bool.
+    /// <para>値のヘルパー。実行時の値は常に double、string、bool のいずれか。</para>
     /// </summary>
     public static class Values
     {
         public static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
-        /// <summary>Converts a number or numeric text to double. Returns false for anything else, including booleans.</summary>
+        /// <summary>
+        /// Converts a number or numeric text to double. Returns false for anything else, including booleans.
+        /// <para>数値または数値を表す文字列を double に変換する。それ以外（真偽値を含む）は false を返す。</para>
+        /// </summary>
         public static bool TryNumber(object v, out double d)
         {
             if (v is double x) { d = x; return true; }
@@ -37,7 +50,10 @@ namespace SimAutomate.Engine
             return false;
         }
 
-        /// <summary>Converts a value to a number (true = 1, false and null = 0); throws if it is not numeric.</summary>
+        /// <summary>
+        /// Converts a value to a number (true = 1, false and null = 0); throws if it is not numeric.
+        /// <para>値を数値に変換する（true = 1、false と null = 0）。数値でなければ例外を投げる。</para>
+        /// </summary>
         public static double ToNumber(object v)
         {
             double d;
@@ -47,7 +63,10 @@ namespace SimAutomate.Engine
             throw new ExpressionException(L.F("Err_NotANumber", ToText(v)));
         }
 
-        /// <summary>Converts a value to a boolean. False values are 0, empty text, "0", "false" and null.</summary>
+        /// <summary>
+        /// Converts a value to a boolean. False values are 0, empty text, "0", "false" and null.
+        /// <para>値を真偽値に変換する。偽になるのは 0、空文字列、"0"、"false"、null。</para>
+        /// </summary>
         public static bool ToBool(object v)
         {
             if (v is bool b) return b;
@@ -58,7 +77,10 @@ namespace SimAutomate.Engine
             return v != null;
         }
 
-        /// <summary>Converts a value to text, independent of the Windows regional settings.</summary>
+        /// <summary>
+        /// Converts a value to text, independent of the Windows regional settings.
+        /// <para>Windows の地域設定に左右されずに値を文字列に変換する。</para>
+        /// </summary>
         public static string ToText(object v)
         {
             if (v == null) return "";
@@ -67,7 +89,10 @@ namespace SimAutomate.Engine
             return Convert.ToString(v, Inv);
         }
 
-        /// <summary>Translated name of a value's type, for the variables list.</summary>
+        /// <summary>
+        /// Translated name of a value's type, for the variables list.
+        /// <para>変数一覧に表示する、値の型の翻訳済みの名前。</para>
+        /// </summary>
         public static string TypeName(object v)
         {
             if (v is double) return L.T("Type_Number");
@@ -76,14 +101,20 @@ namespace SimAutomate.Engine
             return v == null ? "(none)" : v.GetType().Name;
         }
 
-        /// <summary>The + operator: joins text if either side is text, otherwise adds numbers.</summary>
+        /// <summary>
+        /// The + operator: joins text if either side is text, otherwise adds numbers.
+        /// <para>+ 演算子: どちらかが文字列なら連結し、そうでなければ数値を加算する。</para>
+        /// </summary>
         public static object Add(object a, object b)
         {
             if (a is string || b is string) return ToText(a) + ToText(b);
             return ToNumber(a) + ToNumber(b);
         }
 
-        /// <summary>The == operator: compares as booleans, then as numbers, otherwise as case-sensitive text.</summary>
+        /// <summary>
+        /// The == operator: compares as booleans, then as numbers, otherwise as case-sensitive text.
+        /// <para>== 演算子: 真偽値、数値の順に比較し、どちらでもなければ大文字と小文字を区別して文字列で比較する。</para>
+        /// </summary>
         public static bool AreEqual(object a, object b)
         {
             if (a is bool || b is bool) return ToBool(a) == ToBool(b);
@@ -92,7 +123,10 @@ namespace SimAutomate.Engine
             return string.Equals(ToText(a), ToText(b), StringComparison.Ordinal);
         }
 
-        /// <summary>Ordering for the relational operators: numeric if both sides are numbers, otherwise by text.</summary>
+        /// <summary>
+        /// Ordering for the relational operators: numeric if both sides are numbers, otherwise by text.
+        /// <para>関係演算子の順序付け: 両辺が数値なら数値で、そうでなければ文字列で比較する。</para>
+        /// </summary>
         public static int Compare(object a, object b)
         {
             double x, y;
@@ -107,26 +141,42 @@ namespace SimAutomate.Engine
     ///   variables  : myVar   (letters, digits, underscore)
     ///   operators  : + - * / %   == != &lt;&gt; &lt; &lt;= &gt; &gt;=   &amp;&amp; || !   and or not   ( )
     ///   functions  : len upper lower trim contains replace substr str num int round floor ceil abs min max rand now
+    /// <para>
+    /// 小さな式言語:
+    ///   リテラル : 12, 3.5, "text", 'text', true, false
+    ///   変数     : myVar（英字、数字、アンダースコア）
+    ///   演算子   : + - * / %   == != &lt;&gt; &lt; &lt;= &gt; &gt;=   &amp;&amp; || !   and or not   ( )
+    ///   関数     : len upper lower trim contains replace substr str num int round floor ceil abs min max rand now
+    /// </para>
     /// </summary>
     public static class Expr
     {
         private static readonly ConcurrentDictionary<string, CompiledExpr> Cache =
             new ConcurrentDictionary<string, CompiledExpr>();
 
-        /// <summary>Parses an expression, or returns the cached result. Throws ExpressionException on a syntax error.</summary>
+        /// <summary>
+        /// Parses an expression, or returns the cached result. Throws ExpressionException on a syntax error.
+        /// <para>式を解析する。キャッシュ済みならその結果を返す。構文エラーの場合は ExpressionException を投げる。</para>
+        /// </summary>
         public static CompiledExpr Compile(string text)
         {
             if (string.IsNullOrWhiteSpace(text)) throw new ExpressionException(L.T("Err_Empty"));
             return Cache.GetOrAdd(text, t => new Parser(t).ParseAll());
         }
 
-        /// <summary>Compiles and evaluates an expression with the given variables.</summary>
+        /// <summary>
+        /// Compiles and evaluates an expression with the given variables.
+        /// <para>指定された変数で式をコンパイルして評価する。</para>
+        /// </summary>
         public static object Evaluate(string text, IDictionary<string, object> vars)
         {
             return Compile(text)(vars);
         }
 
-        /// <summary>Replaces %expression% segments in text. Use %% for a literal percent sign.</summary>
+        /// <summary>
+        /// Replaces %expression% segments in text. Use %% for a literal percent sign.
+        /// <para>文字列中の %式% の部分を置き換える。% そのものは %% と書く。</para>
+        /// </summary>
         public static string Interpolate(string text, IDictionary<string, object> vars)
         {
             var sb = new StringBuilder();
@@ -135,7 +185,10 @@ namespace SimAutomate.Engine
             return sb.ToString();
         }
 
-        /// <summary>The %...% expressions inside a text, for validation.</summary>
+        /// <summary>
+        /// The %...% expressions inside a text, for validation.
+        /// <para>検証用に、文字列中の %...% の式を取り出す。</para>
+        /// </summary>
         public static IEnumerable<string> EmbeddedExpressions(string text)
         {
             return Split(text).Where(p => p.IsExpr).Select(p => p.Text);
@@ -143,7 +196,10 @@ namespace SimAutomate.Engine
 
         private struct Part { public bool IsExpr; public string Text; }
 
-        /// <summary>Splits a text into literal parts and %expression% parts. An unclosed % is kept as literal text.</summary>
+        /// <summary>
+        /// Splits a text into literal parts and %expression% parts. An unclosed % is kept as literal text.
+        /// <para>文字列をリテラル部分と %式% 部分に分ける。閉じていない % はリテラル文字列として残す。</para>
+        /// </summary>
         private static List<Part> Split(string text)
         {
             var parts = new List<Part>();
@@ -165,13 +221,16 @@ namespace SimAutomate.Engine
             return parts;
         }
 
-        // ------------------------------------------------------------------ functions
+        // ------------------------------------------------------------------ functions / 関数
 
         private class Func
         {
             public int Min, Max;
             public Func<object[], object> Body;
-            /// <summary>Defines a function by its minimum and maximum argument count and its implementation.</summary>
+            /// <summary>
+            /// Defines a function by its minimum and maximum argument count and its implementation.
+            /// <para>最小・最大の引数の数と実装を指定して関数を定義する。</para>
+            /// </summary>
             public Func(int min, int max, Func<object[], object> body) { Min = min; Max = max; Body = body; }
         }
 
@@ -203,7 +262,10 @@ namespace SimAutomate.Engine
 
         public static IEnumerable<string> FunctionNames { get { return Functions.Keys; } }
 
-        /// <summary>substr(text, start [, length]): start is zero-based; out-of-range values are clamped.</summary>
+        /// <summary>
+        /// substr(text, start [, length]): start is zero-based; out-of-range values are clamped.
+        /// <para>substr(text, start [, length]): start は 0 から数える。範囲外の値は範囲内に収める。</para>
+        /// </summary>
         private static object Substr(object[] a)
         {
             string s = Values.ToText(a[0]);
@@ -213,7 +275,10 @@ namespace SimAutomate.Engine
             return s.Substring(start, len);
         }
 
-        /// <summary>rand(a, b): random whole number between a and b, both included.</summary>
+        /// <summary>
+        /// rand(a, b): random whole number between a and b, both included.
+        /// <para>rand(a, b): a 以上 b 以下のランダムな整数。</para>
+        /// </summary>
         private static object RandomInt(object[] a)
         {
             int lo = (int)Values.ToNumber(a[0]), hi = (int)Values.ToNumber(a[1]);
@@ -221,7 +286,7 @@ namespace SimAutomate.Engine
             lock (Rng) return (double)Rng.Next(lo, hi + 1);
         }
 
-        // ------------------------------------------------------------------ parser
+        // ------------------------------------------------------------------ parser / パーサー
 
         private enum Kind { Number, String, Ident, Op, End }
 
@@ -234,16 +299,25 @@ namespace SimAutomate.Engine
             private object _value;
             private int _tokStart;
 
-            /// <summary>Starts parsing the text by reading its first token.</summary>
+            /// <summary>
+            /// Starts parsing the text by reading its first token.
+            /// <para>最初のトークンを読み込んで文字列の解析を開始する。</para>
+            /// </summary>
             public Parser(string s) { _s = s; Next(); }
 
-            /// <summary>Creates an error that includes the position of the current token.</summary>
+            /// <summary>
+            /// Creates an error that includes the position of the current token.
+            /// <para>現在のトークンの位置を含むエラーを作成する。</para>
+            /// </summary>
             private ExpressionException Error(string msg)
             {
                 return new ExpressionException(L.F("Err_AtPosition", msg, _tokStart + 1, _s));
             }
 
-            /// <summary>Reads the next token (number, text, name or operator) into the current-token fields.</summary>
+            /// <summary>
+            /// Reads the next token (number, text, name or operator) into the current-token fields.
+            /// <para>次のトークン（数値、文字列、名前、演算子）を読み込み、現在のトークンのフィールドに格納する。</para>
+            /// </summary>
             private void Next()
             {
                 while (_pos < _s.Length && char.IsWhiteSpace(_s[_pos])) _pos++;
@@ -303,19 +377,31 @@ namespace SimAutomate.Engine
                 throw Error(L.F("Err_UnexpectedChar", c));
             }
 
-            /// <summary>True if the current token is the given operator.</summary>
+            /// <summary>
+            /// True if the current token is the given operator.
+            /// <para>現在のトークンが指定された演算子なら true。</para>
+            /// </summary>
             private bool IsOp(string op) { return _kind == Kind.Op && _text == op; }
-            /// <summary>True if the current token is the given word, ignoring case.</summary>
+            /// <summary>
+            /// True if the current token is the given word, ignoring case.
+            /// <para>現在のトークンが指定された単語なら true（大文字と小文字は区別しない）。</para>
+            /// </summary>
             private bool IsWord(string w) { return _kind == Kind.Ident && string.Equals(_text, w, StringComparison.OrdinalIgnoreCase); }
 
-            /// <summary>Skips the given operator, or throws if the current token is something else.</summary>
+            /// <summary>
+            /// Skips the given operator, or throws if the current token is something else.
+            /// <para>指定された演算子を読み飛ばす。現在のトークンが別のものなら例外を投げる。</para>
+            /// </summary>
             private void Expect(string op)
             {
                 if (!IsOp(op)) throw Error(L.F("Err_Expected", op, _text));
                 Next();
             }
 
-            /// <summary>Parses the whole text; anything left over is an error.</summary>
+            /// <summary>
+            /// Parses the whole text; anything left over is an error.
+            /// <para>文字列全体を解析する。余りがあればエラー。</para>
+            /// </summary>
             public CompiledExpr ParseAll()
             {
                 var e = ParseOr();
@@ -323,7 +409,10 @@ namespace SimAutomate.Engine
                 return e;
             }
 
-            /// <summary>Parses || / or (lowest precedence). The right side is only evaluated if needed.</summary>
+            /// <summary>
+            /// Parses || / or (lowest precedence). The right side is only evaluated if needed.
+            /// <para>|| / or を解析する（優先順位が最も低い）。右辺は必要なときだけ評価する。</para>
+            /// </summary>
             private CompiledExpr ParseOr()
             {
                 var left = ParseAnd();
@@ -336,7 +425,10 @@ namespace SimAutomate.Engine
                 return left;
             }
 
-            /// <summary>Parses the logical "and" operators. The right side is only evaluated if needed.</summary>
+            /// <summary>
+            /// Parses the logical "and" operators. The right side is only evaluated if needed.
+            /// <para>論理積の演算子（"and"）を解析する。右辺は必要なときだけ評価する。</para>
+            /// </summary>
             private CompiledExpr ParseAnd()
             {
                 var left = ParseEquality();
@@ -349,7 +441,10 @@ namespace SimAutomate.Engine
                 return left;
             }
 
-            /// <summary>Parses the equal / not equal operators. A single = also means "equal".</summary>
+            /// <summary>
+            /// Parses the equal / not equal operators. A single = also means "equal".
+            /// <para>等しい / 等しくない の演算子を解析する。= 1 つも「等しい」を意味する。</para>
+            /// </summary>
             private CompiledExpr ParseEquality()
             {
                 var left = ParseComparison();
@@ -363,7 +458,10 @@ namespace SimAutomate.Engine
                 return left;
             }
 
-            /// <summary>Parses the less than / greater than operators.</summary>
+            /// <summary>
+            /// Parses the less than / greater than operators.
+            /// <para>より小さい / より大きい の演算子を解析する。</para>
+            /// </summary>
             private CompiledExpr ParseComparison()
             {
                 var left = ParseAdditive();
@@ -383,7 +481,10 @@ namespace SimAutomate.Engine
                 return left;
             }
 
-            /// <summary>Parses + and -.</summary>
+            /// <summary>
+            /// Parses + and -.
+            /// <para>+ と - を解析する。</para>
+            /// </summary>
             private CompiledExpr ParseAdditive()
             {
                 var left = ParseMultiplicative();
@@ -398,7 +499,10 @@ namespace SimAutomate.Engine
                 return left;
             }
 
-            /// <summary>Parses *, / and %. Dividing by zero is an error when evaluated.</summary>
+            /// <summary>
+            /// Parses *, / and %. Dividing by zero is an error when evaluated.
+            /// <para>*、/、% を解析する。0 による除算は評価時にエラーになる。</para>
+            /// </summary>
             private CompiledExpr ParseMultiplicative()
             {
                 var left = ParseUnary();
@@ -422,7 +526,10 @@ namespace SimAutomate.Engine
                 return left;
             }
 
-            /// <summary>Parses a leading -, +, ! or not.</summary>
+            /// <summary>
+            /// Parses a leading -, +, ! or not.
+            /// <para>先頭の -、+、!、not を解析する。</para>
+            /// </summary>
             private CompiledExpr ParseUnary()
             {
                 if (IsOp("-")) { Next(); var a = ParseUnary(); return v => -Values.ToNumber(a(v)); }
@@ -431,7 +538,10 @@ namespace SimAutomate.Engine
                 return ParsePrimary();
             }
 
-            /// <summary>Parses a literal, a variable, a function call or an expression in parentheses.</summary>
+            /// <summary>
+            /// Parses a literal, a variable, a function call or an expression in parentheses.
+            /// <para>リテラル、変数、関数呼び出し、または括弧で囲まれた式を解析する。</para>
+            /// </summary>
             private CompiledExpr ParsePrimary()
             {
                 if (_kind == Kind.Number || _kind == Kind.String)
@@ -464,7 +574,10 @@ namespace SimAutomate.Engine
                 throw Error(_kind == Kind.End ? L.T("Err_Incomplete") : L.F("Err_Unexpected", _text));
             }
 
-            /// <summary>Parses the arguments of a function call and checks their count.</summary>
+            /// <summary>
+            /// Parses the arguments of a function call and checks their count.
+            /// <para>関数呼び出しの引数を解析し、その数を確認する。</para>
+            /// </summary>
             private CompiledExpr ParseCall(string name)
             {
                 Func f;
